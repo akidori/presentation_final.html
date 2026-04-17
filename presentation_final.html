@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>動画構成の作り方 | CH06 — EDIT MANUAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* FANTS Design System */
+  --bg: #0f0f14;
+  --bg-section: #fafaf7;
+  --bg-dark: #18181f;
+  --bg-soft: #ffffff;
+  --ink: #1a1a22;
+  --ink-inv: #ffffff;
+  --ink-dim: #6b6b78;
+  --ink-dim-inv: #a8a8b5;
+  --ink-faint: #d8d8de;
+  --line: #e8e8e8;
+  --line-dark: #2a2a32;
+
+  /* FANTS Brand Colors */
+  --yellow: #ffd93d;
+  --yellow-dark: #f4c430;
+  --pink: #ff6b9d;
+  --pink-dark: #e8547e;
+  --mint: #7de8c4;
+  --mint-dark: #4fd4a8;
+  --accent: #ff6b9d;  /* primary accent = pink */
+
+  /* Gradients */
+  --grad-main: linear-gradient(135deg, #ffd93d 0%, #ff6b9d 50%, #7de8c4 100%);
+  --grad-warm: linear-gradient(135deg, #ffd93d 0%, #ff6b9d 100%);
+  --grad-cool: linear-gradient(135deg, #ff6b9d 0%, #7de8c4 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Noto Sans JP', 'Montserrat', -apple-system, sans-serif;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--bg-section);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* === NAV TOC === */
+.toc {
+  position: fixed;
+  top: 50%;
+  right: 2vw;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.toc a {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.1em;
+  color: var(--ink-dim);
+  text-decoration: none;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: all 0.25s ease;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  font-weight: 600;
+}
+.toc a:hover {
+  color: #fff;
+  background: var(--grad-warm);
+  border-color: transparent;
+  transform: translateX(-4px);
+}
+
+@media (max-width: 1100px) { .toc { display: none; } }
+
+/* === SECTION === */
+.section {
+  min-height: 100vh;
+  padding: 12vh 8vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+.section.dark {
+  background: var(--bg);
+  color: var(--ink-inv);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.section.dark .eyebrow { color: var(--yellow); }
+.section.dark .muted { color: var(--ink-dim-inv); }
+.section.dark .sec-header { border-color: var(--line-dark); }
+.section.dark .sec-header .sec-title { color: var(--ink-dim-inv); }
+.section.dark h2 em {
+  background: none;
+  -webkit-text-fill-color: var(--yellow);
+  color: var(--yellow);
+}
+.section.dark h3 em { color: var(--yellow); }
+
+/* === HERO === */
+.hero {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink-inv);
+  padding: 10vh 8vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 60vw; height: 60vw;
+  background: radial-gradient(circle, rgba(255, 217, 61, 0.25) 0%, rgba(255, 107, 157, 0.2) 40%, rgba(125, 232, 196, 0.1) 70%, transparent 100%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: -30%; left: -15%;
+  width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(125, 232, 196, 0.2) 0%, rgba(255, 107, 157, 0.15) 50%, transparent 100%);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.3em; color: var(--ink-dim-inv);
+  text-transform: uppercase; position: relative; z-index: 1;
+}
+.hero-top .ch { color: var(--accent); letter-spacing: 0.4em; }
+.hero-main { position: relative; z-index: 1; }
+.hero-eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px; letter-spacing: 0.4em; color: var(--accent);
+  text-transform: uppercase; margin-bottom: 3vh;
+}
+.hero h1 {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-weight: 900; font-size: clamp(60px, 10vw, 160px);
+  line-height: 0.95; letter-spacing: -0.035em;
+  color: var(--ink-inv); margin-bottom: 4vh;
+}
+.hero h1 em {
+   font-weight: 900;
+  background: var(--grad-warm);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(16px, 1.4vw, 20px);
+  color: var(--ink-dim-inv); max-width: 50ch; font-weight: 300; line-height: 1.8;
+}
+.hero-bottom {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.3em; color: var(--ink-faint);
+  text-transform: uppercase; position: relative; z-index: 1;
+}
+.scroll-hint { writing-mode: vertical-rl; text-orientation: mixed; }
+
+/* === TYPOGRAPHY === */
+.eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.3em; color: var(--accent);
+  text-transform: uppercase; margin-bottom: 3vh;
+  display: flex; align-items: center; gap: 1vw;
+  font-weight: 700;
+}
+.eyebrow::before {
+  content: ""; width: 40px; height: 2px;
+  background: var(--grad-warm);
+}
+
+h2 {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-weight: 800; font-size: clamp(40px, 5.5vw, 88px);
+  line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 4vh;
+}
+h2 em {
+  color: var(--accent);
+  background: var(--grad-warm);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+}
+
+h3 {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-weight: 700; font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.3; margin-bottom: 2vh; letter-spacing: -0.01em;
+}
+h3 em {  color: var(--accent); font-weight: 800; }
+
+p {
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.85; max-width: 68ch; margin-bottom: 2vh;
+  font-weight: 400;
+}
+.lead {
+  font-size: clamp(19px, 1.7vw, 26px); line-height: 1.5;
+  font-weight: 500; max-width: 34ch;
+}
+.muted { color: var(--ink-dim); }
+strong { font-weight: 700; }
+em.ac {
+  color: var(--accent);
+   font-weight: 700;
+}
+
+.sec-header {
+  display: flex; align-items: baseline; gap: 2vw;
+  margin-bottom: 4vh; padding-bottom: 2vh;
+  border-bottom: 1px solid var(--line);
+}
+.sec-header .ch {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.4em; color: var(--accent);
+  text-transform: uppercase;
+}
+.sec-header .sec-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.25em; color: var(--ink-dim);
+  text-transform: uppercase;
+}
+
+/* === FIGURE: Static vs Story === */
+.centered-fig {
+  display: flex; justify-content: center; margin: 5vh 0;
+}
+
+/* === COMPARISON CARDS === */
+.compare {
+  display: grid; grid-template-columns: 1fr 80px 1fr;
+  gap: 2vw; margin: 5vh 0; align-items: stretch;
+}
+.compare-card {
+  background: var(--bg-soft); border: 1px solid var(--line);
+  padding: 4vh 3vw; position: relative;
+  display: flex; flex-direction: column;
+}
+.compare-card.bad { border-left: 4px solid #9a9a9a; }
+.compare-card.good { border-left: 4px solid var(--accent); }
+.compare-card .mark {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.2em;
+  margin-bottom: 2vh; text-transform: uppercase;
+}
+.compare-card.bad .mark { color: #9a9a9a; }
+.compare-card.good .mark { color: var(--accent); }
+.compare-card .sentence {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-size: clamp(22px, 2.4vw, 34px); line-height: 1.4;
+  font-weight: 500; margin-bottom: 3vh;
+  min-height: 120px; display: flex; align-items: center;
+}
+.compare-card.good .sentence .highlight {
+  background: linear-gradient(transparent 60%, rgba(255, 107, 157, 0.15) 60%);
+  padding: 0 4px;
+}
+.compare-card .verdict {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(13px, 1vw, 15px);
+  color: var(--ink-dim); border-top: 1px dashed var(--line);
+  padding-top: 2vh; margin-top: auto;
+}
+.compare-arrow {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); font-family: 'Montserrat', sans-serif;
+  font-size: 30px; font-weight: 700;
+}
+
+/* === EQUATION === */
+.equation {
+  display: grid; grid-template-columns: 1fr 60px 1fr 60px 1fr;
+  gap: 2vw; align-items: center; margin: 6vh 0;
+  padding: 6vh 0; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.section.dark .equation { border-color: var(--line-dark); }
+
+.eq-cell { text-align: center; padding: 3vh 2vw; }
+.eq-cell .title {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; margin-bottom: 1.5vh;
+}
+.eq-cell.result .title {
+  color: var(--accent); 
+  font-size: clamp(28px, 2.8vw, 38px);
+}
+.eq-cell .role {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.2em; color: var(--accent);
+  text-transform: uppercase; margin-bottom: 1vh;
+}
+.eq-cell .desc {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(12px, 0.95vw, 14px);
+  color: var(--ink-dim); line-height: 1.6;
+}
+.section.dark .eq-cell .desc { color: var(--ink-dim-inv); }
+
+.eq-op {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(40px, 5vw, 70px);
+  text-align: center; color: var(--ink-dim); font-weight: 300;
+}
+.section.dark .eq-op { color: var(--ink-dim-inv); }
+
+/* === WARNING BOX === */
+.warning {
+  background: rgba(255, 107, 157, 0.06);
+  border-left: 4px solid var(--accent);
+  padding: 4vh 4vw; margin: 5vh 0; max-width: 900px;
+}
+.warning .title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.3em; color: var(--accent);
+  text-transform: uppercase; margin-bottom: 2vh;
+}
+.warning .title::before { content: "⚠  "; }
+.warning h4 {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; margin-bottom: 2vh;
+}
+.warning ul { list-style: none; padding: 0; }
+.warning li {
+  font-size: clamp(14px, 1.05vw, 17px);
+  padding: 1vh 0; padding-left: 2em;
+  position: relative; line-height: 1.6;
+}
+.warning li::before {
+  content: "✗"; position: absolute; left: 0;
+  color: var(--accent); font-weight: 700;
+}
+
+/* === STEP CARDS === */
+.steps-container { margin: 5vh 0; display: grid; gap: 3vh; }
+
+.step-card {
+  background: var(--bg-soft); border: 1px solid var(--line);
+  padding: 5vh 5vw;
+  display: grid; grid-template-columns: 160px 1fr 1fr;
+  gap: 3vw; align-items: start;
+  position: relative; overflow: hidden;
+}
+.step-card::before {
+  content: ""; position: absolute;
+  left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--accent);
+}
+.step-num {
+  font-family: 'Montserrat', sans-serif;
+   font-weight: 900;
+  color: var(--accent); line-height: 0.9;
+}
+.step-num .step-label {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-style: normal; font-weight: 700;
+  letter-spacing: 0.25em; color: var(--ink-dim); margin-bottom: 1vh;
+  text-transform: uppercase;
+}
+.step-num .step-n {
+  font-size: clamp(70px, 8vw, 110px);
+  background: var(--grad-warm);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+}
+
+.step-content h3 {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-size: clamp(24px, 2.5vw, 36px); font-weight: 700;
+  margin-bottom: 2vh; line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.step-content .role-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.2em; color: var(--ink-dim);
+  text-transform: uppercase; margin-bottom: 1vh; margin-top: 2vh;
+}
+.step-content .role-text {
+  font-size: clamp(14px, 1.05vw, 16px);
+  margin-bottom: 1.5vh; line-height: 1.7;
+}
+.step-content .role-text:last-child { margin-bottom: 0; }
+
+.step-visual {
+  height: 100%; display: flex; align-items: center;
+  justify-content: center; min-height: 220px;
+}
+
+/* === PATTERN BOX === */
+.pattern-box {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5vw; margin-top: 2vh;
+}
+.pattern-cell {
+  padding: 2.5vh 2vw;
+  border: 1px solid var(--line); background: var(--bg-section);
+}
+.pattern-cell .letter {
+  font-family: 'Montserrat', sans-serif; 
+  font-size: clamp(30px, 3vw, 44px);
+  color: var(--accent); line-height: 1; margin-bottom: 1vh;
+}
+.pattern-cell .condition {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 500; margin-bottom: 1vh; line-height: 1.4;
+}
+.pattern-cell .arrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; color: var(--ink-dim);
+  letter-spacing: 0.15em; line-height: 1.5;
+}
+.pattern-cell .arrow strong { color: var(--ink); font-weight: 700; }
+
+/* === WHY-BRAIN BOX === */
+.why-brain {
+  background: rgba(255, 217, 61, 0.08);
+  border: 1px solid var(--yellow);
+  padding: 4vh 4vw; margin: 5vh 0; max-width: 900px;
+}
+.why-brain .title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.3em; color: #f4c430;
+  text-transform: uppercase; margin-bottom: 2vh;
+}
+.why-brain .title::before { content: "🧠  "; }
+.why-brain h4 {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-size: clamp(20px, 1.9vw, 26px);
+  font-weight: 500; margin-bottom: 2vh;
+}
+
+/* === BRAIN MAPPING TABLE === */
+.brain-map {
+  background: var(--bg-soft); border: 1px solid var(--line);
+  margin: 5vh 0; overflow: hidden;
+}
+.brain-map-row {
+  display: grid; grid-template-columns: 100px 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+  padding: 3vh 3vw; gap: 2vw; align-items: center;
+}
+.brain-map-row:last-child { border-bottom: none; }
+.brain-map-row.head {
+  background: var(--bg);
+  color: var(--ink-inv);
+  padding: 2vh 3vw;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+}
+.brain-map-row .step-label {
+  font-family: 'Montserrat', sans-serif;
+   font-size: clamp(28px, 2.8vw, 38px);
+  color: var(--accent); font-weight: 500;
+}
+.brain-map-row .cell-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.2em; color: var(--ink-dim);
+  text-transform: uppercase; margin-bottom: 0.5vh;
+}
+.brain-map-row .cell-value {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 500; line-height: 1.5;
+}
+.brain-map-row .brain-part {
+  color: var(--accent); font-weight: 700;
+}
+
+/* === CHECKLIST === */
+.checklist h3 { color: var(--ink-inv); margin-bottom: 4vh; }
+.checklist-items {
+  list-style: none; display: grid; gap: 2vh;
+}
+.checklist-items li {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(16px, 1.3vw, 20px);
+  padding: 2vh 0 2vh 3em;
+  position: relative; border-bottom: 1px dashed var(--line-dark);
+  font-weight: 300;
+}
+.checklist-items li::before {
+  content: ""; position: absolute; left: 0; top: 2.5vh;
+  width: 22px; height: 22px;
+  border: 1.5px solid var(--accent); border-radius: 2px;
+}
+
+/* === NESTED DIAGRAM === */
+.nested-diag {
+  display: flex; justify-content: center; margin: 5vh 0;
+  padding: 6vh 2vw; background: var(--bg-soft); border: 1px solid var(--line);
+}
+
+/* === WORKFLOW ARROWS === */
+.workflow {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1vw; flex-wrap: wrap; margin: 4vh 0;
+  padding: 4vh 2vw; background: var(--bg-soft); border: 1px solid var(--line);
+}
+.wf-item {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-size: clamp(14px, 1.2vw, 18px); color: var(--ink);
+  font-weight: 500; padding: 10px 16px;
+  border: 1px solid var(--line); background: var(--bg-section);
+  
+}
+.wf-item.hl { background: var(--accent); color: #fff; border-color: var(--accent); }
+.wf-arrow {
+  color: var(--accent); font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+}
+
+/* === FINAL === */
+.final {
+  background: var(--bg); color: var(--ink-inv);
+  padding: 16vh 8vw; text-align: center; border-bottom: none;
+}
+.final h2 { color: var(--ink-inv); font-size: clamp(50px, 7vw, 120px); }
+.final h2 em { color: var(--accent);  }
+.final .endmark {
+  display: inline-block; margin-top: 6vh;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.5em; color: var(--ink-dim-inv);
+}
+
+/* === FOOTER === */
+footer {
+  padding: 4vh 8vw; background: var(--bg); color: var(--ink-dim-inv);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.3em;
+  text-transform: uppercase; text-align: center;
+}
+
+/* === CASE STUDY === */
+.case-intro {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  padding: 4vh 4vw;
+  margin: 4vh 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+}
+.case-intro-cell .label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.3em;
+  color: var(--ink-dim); text-transform: uppercase;
+  margin-bottom: 1vh;
+}
+.case-intro-cell .value {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 500; 
+  color: var(--ink); line-height: 1.4;
+}
+
+.title-options {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2vw; margin: 4vh 0;
+}
+.title-card {
+  background: var(--bg-soft); border: 1px solid var(--line);
+  padding: 3vh 2.5vw; position: relative;
+}
+.title-card.pick {
+  border: 2px solid var(--accent);
+  background: rgba(255, 107, 157, 0.03);
+}
+.title-card .num {
+  font-family: 'Montserrat', sans-serif;
+   font-size: clamp(28px, 2.8vw, 38px);
+  color: var(--accent); line-height: 1; margin-bottom: 1vh;
+}
+.title-card .picked-tag {
+  position: absolute; top: 15px; right: 15px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; letter-spacing: 0.2em;
+  background: var(--accent); color: #fff;
+  padding: 4px 10px;
+}
+.title-card h4 {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(16px, 1.3vw, 20px);
+  font-weight: 500; line-height: 1.5;
+  margin-bottom: 1.5vh;
+}
+.title-card .reason {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(12px, 0.95vw, 14px);
+  color: var(--ink-dim); line-height: 1.7;
+}
+
+/* Roles grid */
+.roles-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2vw; margin: 4vh 0;
+}
+.role-card {
+  background: var(--bg-soft); border: 1px solid var(--line);
+  padding: 4vh 2.5vw; position: relative;
+  border-top: 4px solid var(--accent);
+}
+.role-card .role-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.3em;
+  color: var(--accent); text-transform: uppercase;
+  margin-bottom: 1vh;
+}
+.role-card .role-name {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 500; 
+  margin-bottom: 2vh;
+}
+.role-card .role-section {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.2em;
+  color: var(--ink-dim); text-transform: uppercase;
+  margin-top: 2vh; margin-bottom: 0.5vh;
+}
+.role-card .role-list {
+  list-style: none; padding: 0;
+}
+.role-card .role-list li {
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.7; padding: 0.3vh 0;
+  padding-left: 1.2em; position: relative;
+  color: var(--ink);
+}
+.role-card .role-list li::before {
+  content: "—"; position: absolute; left: 0;
+  color: var(--accent);
+}
+
+/* Timeline */
+.timeline {
+  background: var(--bg-soft); border: 1px solid var(--line);
+  padding: 5vh 4vw; margin: 4vh 0;
+}
+.timeline-row {
+  display: grid; grid-template-columns: 100px 1fr;
+  gap: 3vw; padding: 2.5vh 0;
+  border-bottom: 1px dashed var(--line);
+  align-items: start;
+}
+.timeline-row:last-child { border-bottom: none; }
+.timeline-row.highlight {
+  background: rgba(255, 107, 157, 0.04);
+  margin: 0 -2vw; padding-left: 2vw; padding-right: 2vw;
+}
+.timeline-time {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 700; color: var(--accent);
+  letter-spacing: 0.1em;
+}
+.timeline-content h5 {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 500; margin-bottom: 1vh;
+}
+.timeline-content h5 em {
+  color: var(--accent); 
+  font-size: 0.85em; margin-left: 1vw;
+}
+.timeline-content p {
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.7; color: var(--ink-dim);
+  margin-bottom: 0.5vh; max-width: 60ch;
+}
+
+/* Theory link boxes */
+.theory-link {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2vw; margin: 4vh 0;
+}
+.theory-cell {
+  padding: 3vh 2.5vw;
+  background: rgba(255, 217, 61, 0.08);
+  border-left: 3px solid var(--yellow);
+}
+.theory-cell.red {
+  background: rgba(255, 107, 157, 0.06);
+  border-left-color: var(--accent);
+}
+.theory-cell .tag {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.25em;
+  color: #f4c430; text-transform: uppercase;
+  margin-bottom: 1vh;
+}
+.theory-cell.red .tag { color: var(--accent); }
+.theory-cell h5 {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 500; margin-bottom: 1.5vh;
+}
+.theory-cell p {
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.7; margin-bottom: 0.8vh;
+}
+.theory-cell p:last-child { margin-bottom: 0; }
+
+/* Thumbnails */
+.thumbs-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2vw; margin: 4vh 0;
+}
+.thumb {
+  aspect-ratio: 16/9; position: relative;
+  background: #1a1a22; border: 1px solid var(--line);
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: 2vh 1.5vw; text-align: center; overflow: hidden;
+}
+.thumb .t-main {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 900; color: #ffffff;
+  line-height: 1.2; z-index: 2; margin-bottom: 0.5vh;
+}
+.thumb .t-sub {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 500; color: var(--yellow);
+  line-height: 1.3; z-index: 2;
+}
+.thumb.red-bg {
+  background: linear-gradient(135deg, #ff6b9d 0%, #6e1e1a 100%);
+}
+.thumb.red-bg .t-main { color: #fff; }
+.thumb.red-bg .t-sub { color: #ffe27a; }
+.thumb-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.2em;
+  color: var(--ink-dim); text-transform: uppercase;
+  text-align: center; margin-top: 1vh;
+}
+
+/* Avoid list */
+.avoid-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2vw; margin: 4vh 0;
+}
+.avoid-card {
+  background: rgba(255, 107, 157, 0.04);
+  border-left: 3px solid var(--accent);
+  padding: 3vh 2.5vw;
+}
+.avoid-card .tag {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.25em;
+  color: var(--accent); text-transform: uppercase;
+  margin-bottom: 1vh;
+}
+.avoid-card h5 {
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 500; margin-bottom: 1vh;
+}
+.avoid-card p {
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.6; color: var(--ink-dim);
+}
+
+@media (max-width: 900px) {
+  .case-intro { grid-template-columns: 1fr; }
+  .title-options { grid-template-columns: 1fr; }
+  .roles-grid { grid-template-columns: 1fr; }
+  .timeline-row { grid-template-columns: 1fr; gap: 1vh; }
+  .theory-link { grid-template-columns: 1fr; }
+  .thumbs-grid { grid-template-columns: 1fr 1fr; }
+  .avoid-grid { grid-template-columns: 1fr; }
+}
+
+/* === Responsive === */
+@media (max-width: 900px) {
+  .compare { grid-template-columns: 1fr; }
+  .compare-arrow { transform: rotate(90deg); padding: 2vh 0; }
+  .equation { grid-template-columns: 1fr; }
+  .eq-op { padding: 1vh 0; }
+  .step-card { grid-template-columns: 1fr; }
+  .pattern-box { grid-template-columns: 1fr; }
+  .brain-map-row { grid-template-columns: 1fr; gap: 1vh; }
+  .brain-map-row.head { display: none; }
+  .section, .hero { padding: 8vh 6vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- === TOC === -->
+<nav class="toc">
+  <a href="#hero">00 Intro</a>
+  <a href="#ai-human">01 AI vs 人間</a>
+  <a href="#external">02 外部流入</a>
+  <a href="#thirty">03 30秒理論</a>
+  <a href="#brain5">04 脳の5部位</a>
+  <a href="#sec04">05 なぜこの順番</a>
+  <a href="#loop">06 30秒ループ</a>
+  <a href="#enter">07 エンタメ化</a>
+  <a href="#story-type">08 物語の型</a>
+  <a href="#mha">09 ヒロアカ</a>
+  <a href="#prada">10 プラダ</a>
+  <a href="#spine">11 スパイン</a>
+  <a href="#macro">12 マクロ構成</a>
+  <a href="#sec00">13 動画は物語</a>
+  <a href="#insert">14 インサート</a>
+  <a href="#sec01">15 主語+述語</a>
+  <a href="#sec02">16 構成の定義</a>
+  <a href="#sec03">17 テロップ</a>
+</nav>
+
+<!-- === HERO === -->
+<section class="hero" id="hero">
+  <div class="hero-top">
+    <span class="ch">CREAT A.K</span>
+    <span>EDIT MANUAL / 2026</span>
+  </div>
+
+  <div class="hero-main">
+    <div class="hero-eyebrow">— Brain Science × Documentary</div>
+    <h1>脳科学の観点から見る<br><em>面白い動画</em>とは？</h1>
+    <p class="hero-sub">密着ドキュメンタリー構成論。<br>AIと人間、30秒理論、物語の型、テロップの順番。<br>すべてを1本に。</p>
+  </div>
+
+  <div class="hero-bottom">
+    <span></span>
+    <span class="scroll-hint">Scroll ↓</span>
+  </div>
+</section>
+
+<!-- === AI vs HUMAN === -->
+<section class="section dark" id="ai-human">
+  <div class="sec-header">
+    <span class="ch">Ch 01</span>
+    <span class="sec-title">AI vs Human</span>
+  </div>
+
+  <div class="eyebrow">はじめに</div>
+  <h2 style="color: var(--ink-inv);">AIと人間の<br><em>違い</em>とは？</h2>
+
+  <p class="lead" style="color: var(--ink-dim-inv); margin-bottom: 4vh;">
+    AIで圧倒的な「量」が量産されていく未来で、<br>私たちは何を創造すべきなのか？
+  </p>
+
+  <p style="color: var(--ink-inv); max-width: 62ch;">
+    いくらかっこいい編集をして、驚くような企画を生み出したところで、<strong>大波のようにやってくる「量」の中では無意味になってしまうのでは？</strong><br><br>
+    人間が持っていてAIにないもの——という不安の中で思考し、資料を散見した結果、現時点での答えは。
+  </p>
+
+  <!-- 非合理 big word -->
+  <div style="text-align: center; margin: 8vh 0;">
+    <div style="font-family: 'Montserrat', sans-serif; font-size: 12px; letter-spacing: 0.4em; color: var(--accent); margin-bottom: 3vh;">THE ANSWER</div>
+    <div style="font-family: 'Montserrat', 'Noto Sans JP', sans-serif; font-weight: 900; font-size: clamp(100px, 15vw, 220px); line-height: 0.9; letter-spacing: -0.04em; background: var(--grad-main); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">非合理</div>
+    <div style="font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 0.3em; color: var(--ink-dim-inv); margin-top: 2vh;">IRRATIONALITY</div>
+  </div>
+
+  <h3 style="color: var(--ink-inv);">AIと人間の根本的な違いは<em>「電源」</em></h3>
+
+  <!-- Power source comparison -->
+  <div class="compare" style="margin: 4vh 0;">
+    <div class="compare-card bad" style="background: var(--bg-dark); border-color: var(--line-dark); border-left-color: var(--ink-dim-inv);">
+      <div class="mark" style="color: var(--ink-dim-inv);">✗ AI</div>
+      <div class="sentence" style="color: var(--ink-inv); font-size: clamp(20px, 2vw, 28px); min-height: 100px;">
+        AC電源<br><span style="font-size: 0.7em; color: var(--ink-dim-inv);">定期的に供給される電気</span>
+      </div>
+      <div class="verdict" style="color: var(--ink-dim-inv); border-color: var(--line-dark);">
+        安定的 / 再現性あり<br><strong style="color: var(--ink-inv);">ランダム性なし</strong>
+      </div>
+    </div>
+
+    <div class="compare-arrow">VS</div>
+
+    <div class="compare-card good" style="background: var(--bg-dark); border-color: var(--line-dark);">
+      <div class="mark">✓ 人間</div>
+      <div class="sentence" style="color: var(--ink-inv); font-size: clamp(20px, 2vw, 28px); min-height: 100px;">
+        液体電源<br><span style="font-size: 0.7em; color: var(--yellow);">ドーパミン / セロトニン<br>アドレナリン</span>
+      </div>
+      <div class="verdict" style="color: var(--ink-dim-inv); border-color: var(--line-dark);">
+        環境・感情で分泌量が変わる<br><strong style="color: var(--ink-inv);">ランダム性が高い</strong>
+      </div>
+    </div>
+  </div>
+
+  <p style="color: var(--ink-inv); max-width: 62ch;">
+    理想的な密着動画とは、<em class="ac">ランダム性の高い液体電源から織りなされる人間性</em>をいかに映すか。ここが肝。
+  </p>
+
+  <div class="pull" style="border-left-color: var(--accent); color: var(--ink-inv); margin: 5vh 0; padding: 3vh 3vw; font-family: 'Montserrat', 'Noto Sans JP', sans-serif;  font-size: clamp(20px, 2vw, 28px); line-height: 1.5; border-left: 3px solid var(--accent);">
+    なんでそんな行動するんだ？<br>
+    なんでそんな金ばっかり考えてるんだ？<br>
+    なんで世界平和とか言ってるんだ？<br>
+    なんでこいつはこんなバカな行動をしてるんだ？
+  </div>
+
+  <p style="color: var(--ink-inv); max-width: 62ch;">
+    これらは各人間の経験・立場・環境で形成される<strong>「選択」と「感情」</strong>。<br>
+    <em class="ac">選択の間違いこそが、人間性である。</em>
+  </p>
+</section>
+
+<!-- === EXTERNAL TRAFFIC === -->
+<section class="section" id="external">
+  <div class="sec-header">
+    <span class="ch">Ch 02</span>
+    <span class="sec-title">External Traffic Era</span>
+  </div>
+
+  <div class="eyebrow">外部流入が支配する世界</div>
+  <h2>なぜ、<br><em>クオリティ</em>を上げるのか？</h2>
+
+  <p class="lead muted" style="margin-bottom: 4vh;">
+    YouTubeのライバルが多すぎる。<br>新規チャンネルの立ち上げは、これからさらに大変になる。
+  </p>
+
+  <p style="max-width: 62ch;">
+    だからこそ、<strong>質の高い視聴者をどれだけ外部から流入させられるか</strong>が重要になる。これを如実に実践している国がある——<em class="ac">韓国とアメリカ</em>。映画・ドラマ・音楽などYouTube以外の媒体で積極的に拡散し、広告もぶん回している。
+  </p>
+
+  <!-- 2 elements -->
+  <div class="theory-link">
+    <div class="theory-cell red">
+      <div class="tag">要素 01</div>
+      <h5>誰が見ても面白いと思うクオリティ</h5>
+      <p>外部から来た視聴者がそのまま引き込まれる設計。視聴維持率が落ちない。</p>
+    </div>
+    <div class="theory-cell red">
+      <div class="tag">要素 02</div>
+      <h5>YouTubeではなく、その人や商品にファンになる設計</h5>
+      <p>チャンネルではなく<strong>「人」</strong>に依存する構造。プラットフォームが変わっても残る。</p>
+    </div>
+  </div>
+
+  <p style="max-width: 62ch;">
+    日本でもBREAKING DOWN、LAST CALL、ABEMAの番組など、ショート動画での拡散 → YouTubeへの遷移を考えると、<em class="ac">誰が見ても面白いコンテンツ = 動画のクオリティを上げる</em>という結論になる。
+  </p>
+
+  <div class="warning" style="background: rgba(255, 217, 61, 0.08); border-color: var(--yellow);">
+    <div class="title" style="color: #f4c430;">⚠ 注意点</div>
+    <h4>タイトル・サムネだけのクオリティは入口しか強くない</h4>
+    <p style="font-size: clamp(14px, 1.05vw, 16px); color: var(--ink-dim);">
+      TVレベルの競合、ショートでの戦い、外部流入の維持率を考えると、<strong>長期的な勝算が下がる</strong>。中身のクオリティで戦う必要がある。
+    </p>
+  </div>
+</section>
+
+<!-- === 30 SECOND THEORY === -->
+<section class="section dark" id="thirty">
+  <div class="sec-header">
+    <span class="ch">Ch 03</span>
+    <span class="sec-title">30 Second Theory</span>
+  </div>
+
+  <div class="eyebrow">人間の生物学的歴史</div>
+  <h2 style="color: var(--ink-inv);">脳は<em>30秒以上</em>の<br>動画を見られない。</h2>
+
+  <!-- big number -->
+  <div style="display: flex; align-items: center; gap: 4vw; margin: 6vh 0;">
+    <div style="flex-shrink: 0;">
+      <div style="font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(100px, 14vw, 200px); line-height: 0.85; background: var(--grad-main); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.04em; display: inline-block;">30<span style="font-size: 0.5em;">"</span></div>
+      <div style="font-family: 'Montserrat', sans-serif; font-size: 12px; letter-spacing: 0.3em; color: var(--ink-dim-inv); margin-top: 2vh;">THE LIMIT OF ATTENTION</div>
+    </div>
+    <div style="max-width: 45ch;">
+      <p style="color: var(--ink-inv); margin-bottom: 2vh;">
+        脳は体重の<strong style="color: var(--accent);">2%</strong>の重さ。<br>しかしエネルギー消費は基礎代謝の<strong style="color: var(--accent);">約20%</strong>。
+      </p>
+      <p style="color: var(--ink-inv); margin-bottom: 2vh;">
+        非常に燃費が悪い。<br>食べ物が常に不足していた人類の歴史の中で、エネルギーを無駄に使う個体は生き残れなかった。
+      </p>
+      <p style="color: var(--ink-inv);">
+        だから脳は、<em class="ac">できるだけ使わないように最適化された</em>。
+      </p>
+    </div>
+  </div>
+
+  <!-- Why 30 sec -->
+  <h3 style="color: var(--ink-inv);"><em>拒絶</em>は、生存本能である</h3>
+
+  <p style="color: var(--ink-inv); max-width: 62ch; margin-bottom: 4vh;">
+    30秒以上の動画への拒絶は、人間の<strong>生存本能</strong>。<br>脳の拒絶 = 飽きる、ということ。
+  </p>
+
+  <p style="color: var(--ink-inv); max-width: 62ch;">
+    しかし世の中には30秒以上でも飽きずに見られる動画がある。<br>分析した結果、共通点が見つかった——<em class="ac">人間の脳は1つではない</em>。
+  </p>
+
+  <!-- Brain parts list -->
+  <div class="brain-map" style="margin-top: 5vh;">
+    <div class="brain-map-row head">
+      <span>NO.</span>
+      <span>BRAIN PART</span>
+      <span>ROLE</span>
+      <span>TIMING</span>
+    </div>
+    <div class="brain-map-row">
+      <span class="step-label">01</span>
+      <div><div class="cell-label">Part</div><div class="cell-value"><span class="brain-part">扁桃体</span></div></div>
+      <div><div class="cell-label">Role</div><div class="cell-value">重要度判断</div></div>
+      <div><div class="cell-label">Phase</div><div class="cell-value">入口（0.1秒）</div></div>
+    </div>
+    <div class="brain-map-row">
+      <span class="step-label">02</span>
+      <div><div class="cell-label">Part</div><div class="cell-value"><span class="brain-part">側坐核</span></div></div>
+      <div><div class="cell-label">Role</div><div class="cell-value">ドーパミン（期待）</div></div>
+      <div><div class="cell-label">Phase</div><div class="cell-value">引き込み</div></div>
+    </div>
+    <div class="brain-map-row">
+      <span class="step-label">03</span>
+      <div><div class="cell-label">Part</div><div class="cell-value"><span class="brain-part">ミラーニューロン</span></div></div>
+      <div><div class="cell-label">Role</div><div class="cell-value">共感（当事者化）</div></div>
+      <div><div class="cell-label">Phase</div><div class="cell-value">没入</div></div>
+    </div>
+    <div class="brain-map-row">
+      <span class="step-label">04</span>
+      <div><div class="cell-label">Part</div><div class="cell-value"><span class="brain-part">前頭前野</span></div></div>
+      <div><div class="cell-label">Role</div><div class="cell-value">論理・思考</div></div>
+      <div><div class="cell-label">Phase</div><div class="cell-value">理解</div></div>
+    </div>
+    <div class="brain-map-row">
+      <span class="step-label">05</span>
+      <div><div class="cell-label">Part</div><div class="cell-value"><span class="brain-part">海馬</span></div></div>
+      <div><div class="cell-label">Role</div><div class="cell-value">長期記憶</div></div>
+      <div><div class="cell-label">Phase</div><div class="cell-value">定着</div></div>
+    </div>
+  </div>
+
+  <p style="color: var(--ink-inv); max-width: 62ch; margin-top: 4vh;">
+    結論——<em class="ac">正しい順番で、正しい部位に、適切な情報を打ち込む設計</em>が、長尺でも飽きさせない動画を作る。
+  </p>
+</section>
+
+<!-- === BRAIN 5 PARTS DETAIL === -->
+<section class="section" id="brain5">
+  <div class="sec-header">
+    <span class="ch">Ch 04</span>
+    <span class="sec-title">Five Brain Areas — Detail</span>
+  </div>
+
+  <div class="eyebrow">脳の5部位 詳細</div>
+  <h2>軽い脳 → 重い脳へ、<br><em>この順でしか</em>動かない。</h2>
+
+  <p class="lead muted" style="margin-bottom: 4vh;">
+    この順番を無視すると、どんなに良い話でも脳は途中で離脱する。<br>
+    視聴維持率=扁桃体・側坐核・ミラーニューロン。CV=前頭前野・海馬。
+  </p>
+
+  <!-- 5 brain parts as detailed cards -->
+  <div class="steps-container" style="margin-top: 5vh;">
+
+    <!-- 扁桃体 -->
+    <div class="step-card">
+      <div class="step-num">
+        <span class="step-label">01</span>
+        <span class="step-n" style="font-size: clamp(40px, 4.5vw, 60px); line-height: 1; display: block; margin-top: 1vh;">扁桃体</span>
+      </div>
+      <div class="step-content">
+        <h3>感情の<em>入口</em></h3>
+        <div class="role-label">🧠 脳科学</div>
+        <p class="role-text">「これは自分に関係あるか？」を<strong>0.1秒以内</strong>に判断。ここを通過しないと、脳は情報を「自分ごと」として受け取らない。<strong>感情が動けば突破できる</strong>。</p>
+        <div class="role-label">📣 マーケティング</div>
+        <p class="role-text">広告の「ファーストビュー」。サムネとタイトルの感情的インパクトで動画を開くかが決まる。</p>
+      </div>
+      <div class="step-content">
+        <div class="role-label">🎬 編集での使い方</div>
+        <p class="role-text">冒頭0〜10秒に必ず入れる。強い感情の表情・葛藤・驚きの事実・「失敗」や「危機」の匂わせ。</p>
+        <div class="role-label">Key</div>
+        <p class="role-text" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(16px, 1.3vw, 19px); color: var(--accent);">感情が先、理由は後付け。</p>
+      </div>
+    </div>
+
+    <!-- 側坐核 -->
+    <div class="step-card">
+      <div class="step-num">
+        <span class="step-label">02</span>
+        <span class="step-n" style="font-size: clamp(40px, 4.5vw, 60px); line-height: 1; display: block; margin-top: 1vh;">側坐核</span>
+      </div>
+      <div class="step-content">
+        <h3>続きを見たくなる<em>期待</em></h3>
+        <div class="role-label">🧠 脳科学</div>
+        <p class="role-text">ドーパミンを出す場所。ポイントは<strong>「報酬の予感」のほうが、報酬そのものより多く分泌される</strong>こと。宙ぶらりん状態が燃料になる。</p>
+        <div class="role-label">📣 マーケティング</div>
+        <p class="role-text">「続きはWebで」「最後まで見ると〇〇がわかります」。Netflixの自動再生も同じ原理。</p>
+      </div>
+      <div class="step-content">
+        <div class="role-label">🎬 編集での使い方</div>
+        <p class="role-text">次のセクションへの引きの設計。<strong>謎・伏線・宣言</strong>を30秒ごとに仕込むことで視聴維持率が劇的に変わる。</p>
+        <div class="role-label">Key</div>
+        <p class="role-text" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(16px, 1.3vw, 19px); color: var(--accent);">報酬より、報酬の予感。</p>
+      </div>
+    </div>
+
+    <!-- ミラーニューロン -->
+    <div class="step-card">
+      <div class="step-num">
+        <span class="step-label">03</span>
+        <span class="step-n" style="font-size: clamp(26px, 2.5vw, 36px); line-height: 1.1; display: block; margin-top: 1vh; letter-spacing: 0;">ミラー<br>ニューロン</span>
+      </div>
+      <div class="step-content">
+        <h3>当事者になる<em>共感</em></h3>
+        <div class="role-label">🧠 脳科学</div>
+        <p class="role-text">他人の体験を自分のことのように感じる神経細胞。<strong>ドキュメンタリーがフィクションより感動する理由</strong>がここ。作られた感情と本物の感情では、脳の反応が全く違う。</p>
+        <div class="role-label">📣 マーケティング</div>
+        <p class="role-text">口コミやUGCが企業広告より効果的な理由。before/after、密着型、失敗談が刺さる。</p>
+      </div>
+      <div class="step-content">
+        <div class="role-label">🎬 編集での使い方</div>
+        <p class="role-text">表情のアップ（特に目・口元）。感情が動いている瞬間を長めに残す。<strong>「作られていない空気」</strong>を前面に出す。</p>
+        <div class="role-label">Key</div>
+        <p class="role-text" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(16px, 1.3vw, 19px); color: var(--accent);">自分ならどうする？</p>
+      </div>
+    </div>
+
+    <!-- 前頭前野 -->
+    <div class="step-card">
+      <div class="step-num">
+        <span class="step-label">04</span>
+        <span class="step-n" style="font-size: clamp(36px, 4vw, 52px); line-height: 1; display: block; margin-top: 1vh;">前頭前野</span>
+      </div>
+      <div class="step-content">
+        <h3>論理・理解の<em>最終処理</em></h3>
+        <div class="role-label">🧠 脳科学</div>
+        <p class="role-text">人間だけが異様に発達した部位。論理・判断・計画・衝動の抑制。<strong>エネルギー消費が最も重く疲れやすい</strong>。だから①〜③で感情を先に作ってからでないと、論理情報は受け取ってもらえない。</p>
+        <div class="role-label">📣 マーケティング</div>
+        <p class="role-text">スペック・データ・比較表。感情が動いていない状態でスペックを見せても<strong>「読まれない」</strong>。</p>
+      </div>
+      <div class="step-content">
+        <div class="role-label">🎬 編集での使い方</div>
+        <p class="role-text">解説・データ・専門家コメント・図解テロップは<strong>動画の中盤以降</strong>に置く。冒頭に置くと離脱する。</p>
+        <div class="role-label">Key</div>
+        <p class="role-text" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(16px, 1.3vw, 19px); color: var(--accent);">感情 → 論理の順番が正解。</p>
+      </div>
+    </div>
+
+    <!-- 海馬 -->
+    <div class="step-card">
+      <div class="step-num">
+        <span class="step-label">05</span>
+        <span class="step-n" style="font-size: clamp(40px, 4.5vw, 60px); line-height: 1; display: block; margin-top: 1vh;">海馬</span>
+      </div>
+      <div class="step-content">
+        <h3>長期<em>記憶</em>への定着</h3>
+        <div class="role-label">🧠 脳科学</div>
+        <p class="role-text">「記憶の司書」。体験した情報を長期記憶として保存するかを決める。記憶に残る条件は<strong>「感情と一緒に体験した情報」</strong>。①〜④をしっかり刺激した動画は海馬が「これは大事な体験だ」と判断する。</p>
+        <div class="role-label">📣 マーケティング</div>
+        <p class="role-text">ブランドの「記憶への定着」。一度見ただけでは海馬は動かない。感情を乗せた体験の<strong>繰り返し</strong>がブランド記憶を作る。</p>
+      </div>
+      <div class="step-content">
+        <div class="role-label">🎬 編集での使い方</div>
+        <p class="role-text">エンディングの設計。「結局、何が言いたかったのか」を感情と一緒に締める。次回予告・問いかけ・余韻。</p>
+        <div class="role-label">Key</div>
+        <p class="role-text" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(16px, 1.3vw, 19px); color: var(--accent);">感情を伴わない情報は翌日には消える。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Short vs Long -->
+  <h3 style="margin-top: 8vh;">ショート動画 vs 長尺動画</h3>
+
+  <div class="compare">
+    <div class="compare-card bad">
+      <div class="mark">Short Video</div>
+      <div class="sentence" style="font-size: clamp(18px, 1.8vw, 24px); min-height: 100px;">
+        即座のドーパミン。<br>短期刺激に特化。
+      </div>
+      <div class="verdict">
+        扁桃体・側坐核だけ。<br><strong>海馬に届かない = 記憶に残らない</strong>
+      </div>
+    </div>
+
+    <div class="compare-arrow">→</div>
+
+    <div class="compare-card good">
+      <div class="mark">Long Video</div>
+      <div class="sentence" style="font-size: clamp(18px, 1.8vw, 24px); min-height: 100px;">
+        設計された感情。<br>前頭前野・海馬まで届く。
+      </div>
+      <div class="verdict">
+        5段階すべてに届く。<br><strong>人生を変える動画になる</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === SEC 04: BRAIN SCIENCE MAPPING === -->
+<section class="section dark" id="sec04">
+  <div class="sec-header">
+    <span class="ch">Ch 05</span>
+    <span class="sec-title">Why This Order Works</span>
+  </div>
+
+  <div class="eyebrow">脳科学的裏付け</div>
+  <h2 style="color: var(--ink-inv);">なぜ、<br>この<em>順番</em>なのか？</h2>
+
+  <p class="lead muted" style="color: var(--ink-dim-inv); margin-bottom: 4vh;">
+    STEP 1〜4 は単なる作業手順ではない。<br>脳の処理順（<em class="ac">軽い→重い</em>）と完全に一致している。
+  </p>
+
+  <!-- Mapping table -->
+  <div class="brain-map">
+    <div class="brain-map-row head">
+      <span></span>
+      <span>TELOP</span>
+      <span>BRAIN PART</span>
+      <span>ROLE</span>
+    </div>
+
+    <div class="brain-map-row">
+      <span class="step-label">01</span>
+      <div>
+        <div class="cell-label">Step</div>
+        <div class="cell-value">主語テロップ</div>
+      </div>
+      <div>
+        <div class="cell-label">Brain</div>
+        <div class="cell-value"><span class="brain-part">扁桃体</span></div>
+      </div>
+      <div>
+        <div class="cell-label">Role</div>
+        <div class="cell-value">「これは自分に関係ある」と判断させる</div>
+      </div>
+    </div>
+
+    <div class="brain-map-row">
+      <span class="step-label">02</span>
+      <div>
+        <div class="cell-label">Step</div>
+        <div class="cell-value">述語テロップ</div>
+      </div>
+      <div>
+        <div class="cell-label">Brain</div>
+        <div class="cell-value"><span class="brain-part">大脳辺縁系</span></div>
+      </div>
+      <div>
+        <div class="cell-label">Role</div>
+        <div class="cell-value">「どうなった？」という期待（ドーパミン）を生む</div>
+      </div>
+    </div>
+
+    <div class="brain-map-row">
+      <span class="step-label">03</span>
+      <div>
+        <div class="cell-label">Step</div>
+        <div class="cell-value">装飾 + インサート</div>
+      </div>
+      <div>
+        <div class="cell-label">Brain</div>
+        <div class="cell-value"><span class="brain-part">ミラーニューロン</span></div>
+      </div>
+      <div>
+        <div class="cell-label">Role</div>
+        <div class="cell-value">「自分ならどうする？」と視聴者を当事者にする</div>
+      </div>
+    </div>
+
+    <div class="brain-map-row">
+      <span class="step-label">04</span>
+      <div>
+        <div class="cell-label">Step</div>
+        <div class="cell-value">字幕テロップ</div>
+      </div>
+      <div>
+        <div class="cell-label">Brain</div>
+        <div class="cell-value"><span class="brain-part">前頭前野</span></div>
+      </div>
+      <div>
+        <div class="cell-label">Role</div>
+        <div class="cell-value">論理的に理解する補助（最後に働く部位）</div>
+      </div>
+    </div>
+  </div>
+
+  <p style="color: var(--ink-inv); max-width: 62ch; margin-top: 2vh;">
+    字幕から先に入れるのは、<em class="ac">一番重い前頭前野から刺激する</em>ということ。<br>脳の処理順に逆らっているから、どれだけ綺麗な字幕を入れても離脱する。
+  </p>
+
+  <!-- Workflow -->
+  <div class="workflow" style="background: var(--bg-dark); border-color: var(--line-dark);">
+    <span class="wf-item hl">① 扁桃体</span>
+    <span class="wf-arrow">→</span>
+    <span class="wf-item hl">② 大脳辺縁系</span>
+    <span class="wf-arrow">→</span>
+    <span class="wf-item hl">③ ミラーニューロン</span>
+    <span class="wf-arrow">→</span>
+    <span class="wf-item" style="background: #2a2a2a; color: #ffffff; border-color: #3a3a3a;">④ 前頭前野</span>
+  </div>
+
+  <p style="color: var(--ink-dim-inv); max-width: 62ch; font-size: clamp(13px, 1vw, 15px); margin-top: -2vh;">
+    * 詳しくは CH01 マインドセット / CH02 脳・30秒理論 参照
+  </p>
+</section>
+
+<!-- === 30 SEC LOOP === -->
+<section class="section" id="loop">
+  <div class="sec-header">
+    <span class="ch">Ch 06</span>
+    <span class="sec-title">30 Sec Loop & Surprise</span>
+  </div>
+
+  <div class="eyebrow">セクション内構成の脳科学</div>
+  <h2>脳には、<br><em>4つの仕事</em>がある。</h2>
+
+  <p class="lead muted" style="margin-bottom: 4vh;">
+    視聴中、脳はこの4つを常に回している。<br>長尺にするほど、この順番をセクション内でも回すことが重要。
+  </p>
+
+  <!-- 4+1 jobs -->
+  <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5vw; margin: 5vh 0;">
+    <div style="background: var(--bg-soft); border-top: 3px solid var(--accent); padding: 4vh 1.5vw; text-align: center;">
+      <div style="font-family: 'Montserrat', sans-serif;  font-size: clamp(28px, 3vw, 40px); color: var(--accent); line-height: 1;">01</div>
+      <div style="font-family: 'Montserrat', 'Noto Sans JP', sans-serif; font-size: clamp(17px, 1.5vw, 22px); font-weight: 500; margin: 2vh 0 1vh;">予測する</div>
+      <div style="font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 0.15em; color: var(--ink-dim);">DOPAMINE</div>
+    </div>
+    <div style="background: var(--bg-soft); border-top: 3px solid var(--accent); padding: 4vh 1.5vw; text-align: center;">
+      <div style="font-family: 'Montserrat', sans-serif;  font-size: clamp(28px, 3vw, 40px); color: var(--accent); line-height: 1;">02</div>
+      <div style="font-family: 'Montserrat', 'Noto Sans JP', sans-serif; font-size: clamp(17px, 1.5vw, 22px); font-weight: 500; margin: 2vh 0 1vh;">重要度を<br>判断する</div>
+      <div style="font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 0.15em; color: var(--ink-dim);">AMYGDALA</div>
+    </div>
+    <div style="background: var(--bg-soft); border-top: 3px solid var(--accent); padding: 4vh 1.5vw; text-align: center;">
+      <div style="font-family: 'Montserrat', sans-serif;  font-size: clamp(28px, 3vw, 40px); color: var(--accent); line-height: 1;">03</div>
+      <div style="font-family: 'Montserrat', 'Noto Sans JP', sans-serif; font-size: clamp(17px, 1.5vw, 22px); font-weight: 500; margin: 2vh 0 1vh;">自分ごと化<br>する</div>
+      <div style="font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 0.15em; color: var(--ink-dim);">EMPATHY</div>
+    </div>
+    <div style="background: var(--bg-soft); border-top: 3px solid var(--accent); padding: 4vh 1.5vw; text-align: center;">
+      <div style="font-family: 'Montserrat', sans-serif;  font-size: clamp(28px, 3vw, 40px); color: var(--accent); line-height: 1;">04</div>
+      <div style="font-family: 'Montserrat', 'Noto Sans JP', sans-serif; font-size: clamp(17px, 1.5vw, 22px); font-weight: 500; margin: 2vh 0 1vh;">意味づけ<br>する</div>
+      <div style="font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 0.15em; color: var(--ink-dim);">LOGIC</div>
+    </div>
+    <div style="background: var(--bg); color: var(--ink-inv); border-top: 3px solid var(--yellow); padding: 4vh 1.5vw; text-align: center;">
+      <div style="font-family: 'Montserrat', sans-serif;  font-size: clamp(28px, 3vw, 40px); color: var(--yellow); line-height: 1;">05</div>
+      <div style="font-family: 'Montserrat', 'Noto Sans JP', sans-serif; font-size: clamp(17px, 1.5vw, 22px); font-weight: 500; margin: 2vh 0 1vh;">記憶として<br>保存する</div>
+      <div style="font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 0.15em; color: var(--ink-dim-inv);">MEMORY</div>
+    </div>
+  </div>
+
+  <!-- 30 sec loop detail -->
+  <h3 style="margin-top: 6vh;">セクションの中の「30秒ループ」</h3>
+  <p style="max-width: 62ch;">
+    各セクションは、基本的にこの3ステップを繰り返す。
+  </p>
+
+  <div class="timeline" style="margin-top: 3vh;">
+    <div class="timeline-row highlight">
+      <div class="timeline-time">0 – 10"</div>
+      <div class="timeline-content">
+        <h5>予測 <em>ドーパミン</em></h5>
+        <p>「このあと何が起きる？」を作る。</p>
+        <p style="font-family: 'Montserrat', sans-serif;  color: var(--accent); font-size: clamp(14px, 1.1vw, 17px);">「でも、この時はまだ地獄の始まりでした」</p>
+      </div>
+    </div>
+    <div class="timeline-row highlight">
+      <div class="timeline-time">10 – 20"</div>
+      <div class="timeline-content">
+        <h5>重要度 <em>扁桃体</em></h5>
+        <p>「それ、見逃していい話？」に変える。</p>
+        <p style="font-family: 'Montserrat', sans-serif;  color: var(--accent); font-size: clamp(14px, 1.1vw, 17px);">「ここで一つの発言が、全部を壊します」</p>
+      </div>
+    </div>
+    <div class="timeline-row highlight">
+      <div class="timeline-time">20 – 30"</div>
+      <div class="timeline-content">
+        <h5>自分ごと化 <em>共感</em></h5>
+        <p>"状態"を共有する。</p>
+        <p style="font-family: 'Montserrat', sans-serif;  color: var(--accent); font-size: clamp(14px, 1.1vw, 17px);">「笑ってるけど、目は笑ってないんです」</p>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin-top: 3vh; max-width: 62ch;">
+    これで脳は<em class="ac">「次の30秒」を見てもいい</em>と判断する。
+  </p>
+
+  <!-- 180 sec surprise -->
+  <h3 style="margin-top: 8vh;">180秒ごとの「驚き」</h3>
+  <p style="max-width: 62ch;">
+    30秒ループだけだと、脳は慣れる。<br>人間の脳は慣れると省エネに入るからだ。<br>
+    そこで必要なのが——
+  </p>
+
+  <div class="pull" style="margin: 4vh 0;">
+    約2〜3分（120〜180秒）に1回、<br><em class="ac">世界観が揺れる刺激</em>を入れる。
+  </div>
+
+  <div class="theory-link">
+    <div class="theory-cell red">
+      <div class="tag">なぜ驚きが効くか</div>
+      <h5>脳を再起動するボタン</h5>
+      <p>・「予測が外れた」→ ドーパミン再点火</p>
+      <p>・「重要だ」→ 扁桃体が起きる</p>
+      <p>・「感情が動いた」→ 記憶に残る</p>
+    </div>
+    <div class="theory-cell">
+      <div class="tag">🧠 脳の省エネ対策</div>
+      <h5>慣れさせない</h5>
+      <p>同じ刺激を繰り返すと脳は省エネモードに入る。定期的にパターンを崩すことで、<strong>動画全体の視聴維持率が保たれる</strong>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- === ENTERTAINMENT-IZATION === -->
+<section class="section" id="enter">
+  <div class="sec-header">
+    <span class="ch">Ch 07</span>
+    <span class="sec-title">Entertainment-ization</span>
+  </div>
+
+  <div class="eyebrow">前頭前野情報のエンタメ化</div>
+  <h2>論理情報を、<br><em>感情</em>に変換する。</h2>
+
+  <p class="lead muted" style="margin-bottom: 4vh;">
+    インタビュー、解説、クライアント要望——<br>どうしても<strong>前頭前野情報が8割</strong>になってしまう。<br>
+    ここをどう刺激に変換するかが、1日密着の勝負所。
+  </p>
+
+  <!-- Conversion diagram -->
+  <div style="background: var(--bg-soft); border: 1px solid var(--line); padding: 6vh 4vw; margin: 5vh 0;">
+    <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 900px; display: block; margin: 0 auto;">
+      <defs>
+        <marker id="arrConv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b9d"/>
+        </marker>
+      </defs>
+
+      <!-- Left: front cortex info -->
+      <g transform="translate(40, 30)">
+        <rect x="0" y="0" width="200" height="160" fill="#fff" stroke="#e8e8e8" stroke-width="1"/>
+        <text x="100" y="28" text-anchor="middle" font-family="Montserrat" font-size="10" letter-spacing="3" fill="#6b6b78">BEFORE</text>
+        <text x="100" y="80" text-anchor="middle" font-family="Montserrat"  font-size="22" fill="#1a1a22">前頭前野情報</text>
+        <text x="100" y="110" text-anchor="middle" font-family="Noto Sans JP" font-size="12" fill="#6b6b78">論理・データ・説明</text>
+        <text x="100" y="135" text-anchor="middle" font-family="Noto Sans JP" font-size="11" fill="#9a9a9a">※ そのままだと飽きる</text>
+      </g>
+
+      <!-- Arrow + label -->
+      <g transform="translate(270, 110)">
+        <line x1="0" y1="0" x2="140" y2="0" stroke="#ff6b9d" stroke-width="2" marker-end="url(#arrConv)"/>
+        <text x="70" y="-15" text-anchor="middle" font-family="Montserrat" font-size="10" letter-spacing="2" fill="#ff6b9d">CONVERT</text>
+        <text x="70" y="18" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#6b6b78">エンタメ化</text>
+      </g>
+
+      <!-- Right: emotional trigger -->
+      <g transform="translate(440, 30)">
+        <rect x="0" y="0" width="200" height="160" fill="rgba(255,107,157,0.08)" stroke="#ff6b9d" stroke-width="1.5"/>
+        <text x="100" y="28" text-anchor="middle" font-family="Montserrat" font-size="10" letter-spacing="3" fill="#ff6b9d">AFTER</text>
+        <text x="100" y="80" text-anchor="middle" font-family="Montserrat"  font-size="22" fill="#ff6b9d">側坐核刺激</text>
+        <text x="100" y="110" text-anchor="middle" font-family="Noto Sans JP" font-size="12" fill="#6b6b78">期待・謎・伏線</text>
+        <text x="100" y="135" text-anchor="middle" font-family="Noto Sans JP" font-size="11" fill="#ff6b9d">→ 見続けてもらえる</text>
+      </g>
+
+      <!-- Final arrow and result -->
+      <g transform="translate(670, 110)">
+        <line x1="0" y1="0" x2="70" y2="0" stroke="#ff6b9d" stroke-width="2" marker-end="url(#arrConv)"/>
+      </g>
+
+      <g transform="translate(750, 30)">
+        <rect x="0" y="0" width="100" height="160" fill="#1a1a22" stroke="#ff6b9d" stroke-width="1.5"/>
+        <text x="50" y="28" text-anchor="middle" font-family="Montserrat" font-size="10" letter-spacing="3" fill="#ffd93d">RESULT</text>
+        <text x="50" y="80" text-anchor="middle" font-family="Montserrat"  font-size="18" fill="#ffffff">伝わる</text>
+        <text x="50" y="110" text-anchor="middle" font-family="Montserrat"  font-size="18" fill="#ffffff">+</text>
+        <text x="50" y="140" text-anchor="middle" font-family="Montserrat"  font-size="18" fill="#ffd93d">刺さる</text>
+      </g>
+    </svg>
+  </div>
+
+  <p style="max-width: 62ch;">
+    前頭前野情報を<strong>側坐核刺激に変換</strong>できれば、ほぼ何でも見せられる。<br>
+    「地獄の始まり」「一つの発言で全部が壊れる」——<em class="ac">謎・伏線・宣言</em>を30秒ごとに仕込む。
+  </p>
+</section>
+
+<!-- === STORY TYPES === -->
+<section class="section dark" id="story-type">
+  <div class="sec-header">
+    <span class="ch">Ch 08</span>
+    <span class="sec-title">Two Story Types</span>
+  </div>
+
+  <div class="eyebrow">構成：視聴者で使う型が変わる</div>
+  <h2 style="color: var(--ink-inv);">男性経営者 か、女性か。<br><em>物語の型</em>を選ぶ。</h2>
+
+  <p class="lead muted" style="color: var(--ink-dim-inv); margin-bottom: 4vh;">
+    この使い分けを間違えると、<br>どれだけ編集が上手くても刺さらない。
+  </p>
+
+  <div class="type-compare" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; margin-top: 3vh;">
+    <div style="background: var(--bg-dark); border: 1px solid var(--line-dark); border-left: 4px solid var(--accent); padding: 5vh 3vw;">
+      <div style="font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 0.25em; color: var(--accent); text-transform: uppercase; margin-bottom: 2vh;">Male × Executive</div>
+      <h3 style="color: var(--ink-inv);  font-size: clamp(28px, 3vw, 40px);">神話の法則</h3>
+      <p style="color: var(--ink-inv); margin-top: 2vh;">平凡な自分が壁にぶつかり、乗り越えながら今の自分を築いていく。<strong>成長と獲得</strong>の物語。</p>
+      <div style="margin-top: 3vh; padding-top: 2vh; border-top: 1px dashed var(--line-dark);">
+        <div style="font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 0.2em; color: var(--ink-dim-inv); margin-bottom: 1vh;">STRUCTURE — 3幕 / 8ステージ</div>
+        <p style="color: var(--ink-inv); font-size: clamp(13px, 1vw, 15px); line-height: 1.8;">
+          ①日常世界 → ②冒険への誘い → ③決断<br>
+          ④試練 → ⑤最大の壁 → ⑥報酬<br>
+          ⑦帰還 → ⑧宝を持って還る
+        </p>
+      </div>
+      <div style="margin-top: 2vh; font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 0.15em; color: var(--yellow);">EX. 僕のヒーローアカデミア</div>
+    </div>
+
+    <div style="background: var(--bg-dark); border: 1px solid var(--line-dark); border-left: 4px solid var(--yellow); padding: 5vh 3vw;">
+      <div style="font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 0.25em; color: var(--yellow); text-transform: uppercase; margin-bottom: 2vh;">Female</div>
+      <h3 style="color: var(--ink-inv);  font-size: clamp(28px, 3vw, 40px);">シンデレラ<br>ストーリー</h3>
+      <p style="color: var(--ink-inv); margin-top: 2vh;">気づかずに失っていた自分を発見し、本来の姿に戻っていく。<strong>獲得ではなく回復</strong>の物語。</p>
+      <div style="margin-top: 3vh; padding-top: 2vh; border-top: 1px dashed var(--line-dark);">
+        <div style="font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 0.2em; color: var(--ink-dim-inv); margin-bottom: 1vh;">STRUCTURE — 5段階</div>
+        <p style="color: var(--ink-inv); font-size: clamp(13px, 1vw, 15px); line-height: 1.8;">
+          ①偽りの日常（False Ordinary World）<br>
+          ②亀裂（The Crack）<br>
+          ③抵抗（Resistance）<br>
+          ④解放（The Release）<br>
+          ⑤統合（Integration）
+        </p>
+      </div>
+      <div style="margin-top: 2vh; font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 0.15em; color: var(--yellow);">EX. プラダを着た悪魔</div>
+    </div>
+  </div>
+</section>
+
+<!-- === MHA EXAMPLE === -->
+<section class="section" id="mha">
+  <div class="sec-header">
+    <span class="ch">Ch 09</span>
+    <span class="sec-title">Example — Hero's Journey</span>
+  </div>
+
+  <div class="eyebrow">神話の法則：ヒロアカ第1話</div>
+  <h2>緑谷出久、<br><em>オリジン</em>。</h2>
+
+  <p class="lead muted" style="margin-bottom: 4vh;">
+    キャンベル12段階の教科書的実装。<br>ほぼ全段階が1話に凝縮されている稀有な作品。
+  </p>
+
+  <div class="timeline">
+    <div class="timeline-row">
+      <div class="timeline-time">①</div>
+      <div class="timeline-content">
+        <h5>日常世界 <em>Ordinary World</em></h5>
+        <p>個性社会で「無個性」の緑谷出久。ヒーローに憧れながら、虐められ、諦めを強要される日常。</p>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">②</div>
+      <div class="timeline-content">
+        <h5>冒険への誘い <em>Call to Adventure</em></h5>
+        <p>ヘドロヴィランに襲われる事件。憧れのオールマイトとの接触。</p>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">③</div>
+      <div class="timeline-content">
+        <h5>冒険の拒否 <em>Refusal</em></h5>
+        <p>「無個性の僕でもヒーローになれますか？」オールマイトが「No」と答える。夢が一度完全に否定される。</p>
+      </div>
+    </div>
+    <div class="timeline-row highlight">
+      <div class="timeline-time">④</div>
+      <div class="timeline-content">
+        <h5>師との出会い <em>Meeting the Mentor</em></h5>
+        <p>爆豪がヴィランに襲われる現場。誰も動けない中、デクだけが体が勝手に動いて飛び出す。これを見たオールマイトが考えを改める。<strong>メンター契約の成立。</strong></p>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">⑤</div>
+      <div class="timeline-content">
+        <h5>第一関門突破 <em>Crossing the Threshold</em></h5>
+        <p>One For All継承の決意。ここから日常世界には戻れない。</p>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">⑥</div>
+      <div class="timeline-content">
+        <h5>試練・仲間・敵 <em>Tests</em></h5>
+        <p>10ヶ月の過酷なトレーニング。ゴミだらけの浜辺の清掃。</p>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">⑦</div>
+      <div class="timeline-content">
+        <h5>最も危険な場所への接近 <em>Approach</em></h5>
+        <p>雄英高校入試の日。他の受験生との格差。</p>
+      </div>
+    </div>
+    <div class="timeline-row highlight">
+      <div class="timeline-time">⑧</div>
+      <div class="timeline-content">
+        <h5>最大の試練 <em>Ordeal</em></h5>
+        <p>麗日お茶子が瓦礫に挟まれる。誰も助けに行かない。デクが無個性のまま、自分の腕を犠牲にゼロポインターを倒す。<strong>死と再生の瞬間。</strong></p>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">⑨</div>
+      <div class="timeline-content">
+        <h5>報酬 <em>Reward</em></h5>
+        <p>麗日を救い、ヒーローとしての第一歩。オールマイトからの手紙。</p>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">⑩</div>
+      <div class="timeline-content">
+        <h5>帰路 <em>The Road Back</em></h5>
+        <p>合格発表を待つ日々。骨折した体で家に戻る。</p>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">⑪</div>
+      <div class="timeline-content">
+        <h5>復活 <em>Resurrection</em></h5>
+        <p>合格通知。本当にヒーローコースに入れた事実の受容。変容の証明。</p>
+      </div>
+    </div>
+    <div class="timeline-row highlight">
+      <div class="timeline-time">⑫</div>
+      <div class="timeline-content">
+        <h5>宝を持っての帰還 <em>Return with the Elixir</em></h5>
+        <p>「お母さん、僕、ヒーローになれるよ」——日常世界（家）に戻り、得たもの（合格=未来）を最愛の人に還元する。母との抱擁で締め。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === PRADA EXAMPLE === -->
+<section class="section dark" id="prada">
+  <div class="sec-header">
+    <span class="ch">Ch 10</span>
+    <span class="sec-title">Example — Cinderella Structure</span>
+  </div>
+
+  <div class="eyebrow">シンデレラストーリー：プラダを着た悪魔</div>
+  <h2 style="color: var(--ink-inv);">本来の自分に<br><em>戻る</em>物語。</h2>
+
+  <p class="lead muted" style="color: var(--ink-dim-inv); margin-bottom: 4vh;">
+    外の戦いではない。<br>自分自身との対峙。
+  </p>
+
+  <div class="timeline" style="background: var(--bg-dark); border-color: var(--line-dark);">
+    <div class="timeline-row" style="border-color: var(--line-dark);">
+      <div class="timeline-time">①</div>
+      <div class="timeline-content">
+        <h5 style="color: var(--ink-inv);">偽りの日常 <em>False Ordinary World</em></h5>
+        <p style="color: var(--ink-dim-inv);">ジャーナリスト志望のアンディ。ランウェイ誌に「踏み台」として就職。まだ本来の自分と繋がっている。</p>
+      </div>
+    </div>
+    <div class="timeline-row" style="border-color: var(--line-dark);">
+      <div class="timeline-time">②</div>
+      <div class="timeline-content">
+        <h5 style="color: var(--ink-inv);">亀裂の始まり <em>The First Crack</em></h5>
+        <p style="color: var(--ink-dim-inv);">ミランダの地獄の要求。ファッションへの無知を笑われ惨めな思いをする。</p>
+      </div>
+    </div>
+    <div class="timeline-row" style="border-color: var(--line-dark);">
+      <div class="timeline-time">③</div>
+      <div class="timeline-content">
+        <h5 style="color: var(--ink-inv);">適応 <em>偽りの自己の獲得</em></h5>
+        <p style="color: var(--ink-dim-inv);">ナイジェルに服を与えられ変身。シャネルを着こなす。周囲は「成功している」と褒める。観客にも成功物語に見える段階。</p>
+      </div>
+    </div>
+    <div class="timeline-row" style="border-color: var(--line-dark);">
+      <div class="timeline-time">④</div>
+      <div class="timeline-content">
+        <h5 style="color: var(--ink-inv);">抑圧されるもの <em>What Gets Suppressed</em></h5>
+        <p style="color: var(--ink-dim-inv);">恋人ネイトの誕生日を欠席。友人・父親との関係が壊れていく。「仕事のせい」と正当化。</p>
+      </div>
+    </div>
+    <div class="timeline-row" style="border-color: var(--line-dark);">
+      <div class="timeline-time">⑤</div>
+      <div class="timeline-content">
+        <h5 style="color: var(--ink-inv);">誘惑の頂点 <em>Peak of Seduction</em></h5>
+        <p style="color: var(--ink-dim-inv);">パリ・ファッションウィーク。ミランダから選ばれた特別待遇。業界の頂点に最も近づく瞬間。</p>
+      </div>
+    </div>
+    <div class="timeline-row highlight" style="background: rgba(255, 107, 157, 0.08); border-color: var(--line-dark);">
+      <div class="timeline-time">⑥</div>
+      <div class="timeline-content">
+        <h5 style="color: var(--ink-inv);">鏡の瞬間 <em>The Mirror Moment</em></h5>
+        <p style="color: var(--ink-dim-inv);">ミランダがナイジェルを裏切った事実を知る。「あなたはもうしたのよ。エミリーに」。<strong style="color: var(--ink-inv);">自分が知らないうちに「なりたくなかった自分」になっていたと気づく。</strong>外的試練ではなく、自分自身の変質という内的な衝撃。</p>
+      </div>
+    </div>
+    <div class="timeline-row" style="border-color: var(--line-dark);">
+      <div class="timeline-time">⑦</div>
+      <div class="timeline-content">
+        <h5 style="color: var(--ink-inv);">解放の決断 <em>The Release</em></h5>
+        <p style="color: var(--ink-dim-inv);">ミランダとの車中、黙って車を降りる。携帯を噴水に投げ捨てる。派手な戦いではなく、<strong style="color: var(--ink-inv);">静かな離脱</strong>。</p>
+      </div>
+    </div>
+    <div class="timeline-row" style="border-color: var(--line-dark);">
+      <div class="timeline-time">⑧</div>
+      <div class="timeline-content">
+        <h5 style="color: var(--ink-inv);">統合 <em>Integration</em></h5>
+        <p style="color: var(--ink-dim-inv);">ニューヨークに戻り、ネイトに謝る。本来やりたかった新聞社の面接を受ける。社会派ライターとしての第一歩。</p>
+      </div>
+    </div>
+    <div class="timeline-row" style="border-color: var(--line-dark);">
+      <div class="timeline-time">⑨</div>
+      <div class="timeline-content">
+        <h5 style="color: var(--ink-inv);">本来の姿での新しい日常 <em>Return to True Self</em></h5>
+        <p style="color: var(--ink-dim-inv);">地味だが自分らしい服装で街を歩く。ミランダを見かけても気にせず歩き去る。本来の自分として生きる姿で締め。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="why-brain" style="margin-top: 5vh; background: rgba(255, 217, 61, 0.08);">
+    <div class="title">キャンベル型との違い</div>
+    <h4 style="color: var(--ink-inv);">獲得ではなく、回復</h4>
+    <p style="color: var(--ink-inv); margin-bottom: 0;">
+      キャンベル型のOrdealは<em class="ac">外敵との戦い</em>。シンデレラ型のOrdealは<em class="ac">自分自身との対峙</em>。<br>
+      キャンベル型は「新しい自分を獲得」。シンデレラ型は「本来の自分に戻る」。ベクトルが真逆。
+    </p>
+  </div>
+</section>
+
+<!-- === STORY SPINE === -->
+<section class="section" id="spine">
+  <div class="sec-header">
+    <span class="ch">Ch 11</span>
+    <span class="sec-title">Story Spine — Pixar</span>
+  </div>
+
+  <div class="eyebrow">ストーリースパイン（Pixarの型）</div>
+  <h2>構造の中に、<br><em>感情の波</em>を組み込む。</h2>
+
+  <p class="lead muted" style="margin-bottom: 4vh;">
+    Pixarが全作品で使っている物語の背骨。<br>クライマックスは論理ではなく<em class="ac">感情</em>で設計する。
+  </p>
+
+  <div class="timeline">
+    <div class="timeline-row">
+      <div class="timeline-time" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(14px, 1.1vw, 17px); letter-spacing: 0;">Once upon a time...</div>
+      <div class="timeline-content">
+        <h5>昔々</h5>
+        <p>海の中に、マーリンというカクレクマノミの父親がいた。</p>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(14px, 1.1vw, 17px); letter-spacing: 0;">Every day...</div>
+      <div class="timeline-content">
+        <h5>毎日</h5>
+        <p>息子ニモを過保護に育てていた。妻を失った過去から、危険な目に遭わせまいと海の外から遠ざけて暮らしていた。</p>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(14px, 1.1vw, 17px); letter-spacing: 0;">One day...</div>
+      <div class="timeline-content">
+        <h5>ある日</h5>
+        <p>ニモが父の過保護に反発し、禁じられていた外洋に飛び出す。ダイバーに捕獲され、シドニーへ。</p>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(14px, 1.1vw, 17px); letter-spacing: 0;">Because of that...</div>
+      <div class="timeline-content">
+        <h5>そのせいで</h5>
+        <p>マーリンはニモを探しに、これまで避けてきた広い海へ旅立つ。</p>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(14px, 1.1vw, 17px); letter-spacing: 0;">Because of that...</div>
+      <div class="timeline-content">
+        <h5>さらに</h5>
+        <p>記憶障害のドリーと出会い、サメ・クラゲの群れ・ウミガメの海流など様々な試練を乗り越える。</p>
+      </div>
+    </div>
+    <div class="timeline-row highlight">
+      <div class="timeline-time" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(14px, 1.1vw, 17px); letter-spacing: 0;">Until finally...</div>
+      <div class="timeline-content">
+        <h5>ついに</h5>
+        <p>マーリンはシドニーにたどり着き、ニモと再会する。</p>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(14px, 1.1vw, 17px); letter-spacing: 0;">And ever since then...</div>
+      <div class="timeline-content">
+        <h5>それ以来</h5>
+        <p>マーリンはニモを信頼して送り出せる父親になった。過保護ではなく、子を信じる父として生きる。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === MACRO STRUCTURE === -->
+<section class="section dark" id="macro">
+  <div class="sec-header">
+    <span class="ch">Ch 12</span>
+    <span class="sec-title">Macro Structure</span>
+  </div>
+
+  <div class="eyebrow">マクロ構成</div>
+  <h2 style="color: var(--ink-inv);">構成の中に、<br>また<em>構成</em>がある。</h2>
+
+  <p class="lead muted" style="color: var(--ink-dim-inv); margin-bottom: 4vh;">
+    動画は入れ子構造。<br>全体の構成の中に、セクションの構成、<br>その中に30秒ループ、さらにインサートの物語が入る。
+  </p>
+
+  <!-- Nested boxes -->
+  <div class="centered-fig">
+    <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 700px;">
+      <!-- Outer: 動画全体 -->
+      <rect x="20" y="20" width="660" height="400" fill="none" stroke="#ff6b9d" stroke-width="2"/>
+      <text x="40" y="50" font-family="Montserrat"  font-size="24" fill="#ffffff">動画全体 — 物語の型</text>
+      <text x="40" y="70" font-family="Montserrat" font-size="10" letter-spacing="2" fill="#ff6b9d">神話の法則 / シンデレラ / スパイン</text>
+
+      <!-- Mid: セクション -->
+      <rect x="60" y="100" width="580" height="300" fill="none" stroke="#ffd93d" stroke-width="1.5"/>
+      <text x="80" y="130" font-family="Montserrat"  font-size="20" fill="#ffffff">セクション — 30秒ループ</text>
+      <text x="80" y="150" font-family="Montserrat" font-size="9" letter-spacing="2" fill="#ffd93d">予測 → 重要度 → 共感</text>
+
+      <!-- Inner: インサート -->
+      <rect x="100" y="180" width="500" height="200" fill="none" stroke="#a8a8b5" stroke-width="1" stroke-dasharray="4,4"/>
+      <text x="120" y="210" font-family="Montserrat"  font-size="18" fill="#ffffff">インサート — 小さな物語</text>
+      <text x="120" y="228" font-family="Montserrat" font-size="9" letter-spacing="2" fill="#a8a8b5">急須 / 湯気 / 口元 / 体験化</text>
+
+      <!-- Deepest: カット -->
+      <rect x="140" y="260" width="420" height="100" fill="#1a1a1a" stroke="#3a3a3a" stroke-width="1"/>
+      <text x="350" y="300" text-anchor="middle" font-family="Montserrat"  font-size="22" fill="#ff6b9d">各カット</text>
+      <text x="350" y="325" text-anchor="middle" font-family="Noto Sans JP" font-size="12" fill="#a8a8b5">表情、間、沈黙、視線</text>
+    </svg>
+  </div>
+
+  <p style="color: var(--ink-inv); max-width: 62ch; margin-top: 4vh;">
+    視聴維持率が下がっている場所は、<strong>どこかのレイヤーで構造が機能していない</strong>可能性がある。<br>
+    全体の型か、セクションの30秒ループか、インサートの物語化か——<em class="ac">マクロレベルのどこで崩れているか</em>を探る視点が必要。
+  </p>
+</section>
+
+<!-- === SEC 00: FIRST PRINCIPLE === -->
+<section class="section" id="sec00">
+  <div class="sec-header">
+    <span class="ch">Ch 13</span>
+    <span class="sec-title">動画は物語 + インサート</span>
+  </div>
+
+  <div class="eyebrow">大前提</div>
+  <h2>動画とは、<br><em>物語</em>である。</h2>
+
+  <p class="lead muted" style="margin-bottom: 3vh;">
+    写真を並べたものは「物語」ではない。<br>ただの「静止画の連続」。<br>動画が動画である理由は、<em class="ac">時間の流れの中にストーリーがある</em>からだ。
+  </p>
+
+  <div class="centered-fig">
+    <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 900px;">
+      <defs>
+        <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b9d"/>
+        </marker>
+      </defs>
+
+      <g transform="translate(20, 30)">
+        <text x="0" y="0" font-family="Montserrat" font-size="10" letter-spacing="3" fill="#9a9a9a">NOT A STORY</text>
+        <rect x="0" y="20" width="70" height="90" fill="#fff" stroke="#e8e8e8"/>
+        <rect x="6" y="26" width="58" height="50" fill="#f0f0f0"/>
+        <line x1="12" y1="85" x2="58" y2="85" stroke="#e8e8e8"/>
+        <line x1="12" y1="92" x2="50" y2="92" stroke="#e8e8e8"/>
+        <rect x="85" y="20" width="70" height="90" fill="#fff" stroke="#e8e8e8"/>
+        <rect x="91" y="26" width="58" height="50" fill="#f0f0f0"/>
+        <line x1="97" y1="85" x2="143" y2="85" stroke="#e8e8e8"/>
+        <line x1="97" y1="92" x2="135" y2="92" stroke="#e8e8e8"/>
+        <rect x="170" y="20" width="70" height="90" fill="#fff" stroke="#e8e8e8"/>
+        <rect x="176" y="26" width="58" height="50" fill="#f0f0f0"/>
+        <line x1="182" y1="85" x2="228" y2="85" stroke="#e8e8e8"/>
+        <line x1="182" y1="92" x2="220" y2="92" stroke="#e8e8e8"/>
+        <rect x="255" y="20" width="70" height="90" fill="#fff" stroke="#e8e8e8"/>
+        <rect x="261" y="26" width="58" height="50" fill="#f0f0f0"/>
+        <line x1="267" y1="85" x2="313" y2="85" stroke="#e8e8e8"/>
+        <line x1="267" y1="92" x2="305" y2="92" stroke="#e8e8e8"/>
+        <text x="162" y="150" text-anchor="middle" font-family="Montserrat"  font-size="22" fill="#1a1a22">静止画の連続</text>
+        <text x="162" y="170" text-anchor="middle" font-family="Noto Sans JP" font-size="11" fill="#6b6b78">情報は伝わるが、流れがない</text>
+      </g>
+
+      <line x1="380" y1="100" x2="460" y2="100" stroke="#ff6b9d" stroke-width="1.5" marker-end="url(#arrow1)"/>
+      <text x="420" y="90" text-anchor="middle" font-family="Montserrat" font-size="10" letter-spacing="2" fill="#ff6b9d">TIME FLOW</text>
+
+      <g transform="translate(500, 30)">
+        <text x="0" y="0" font-family="Montserrat" font-size="10" letter-spacing="3" fill="#ff6b9d">A STORY</text>
+        <path d="M 10 80 Q 80 30, 160 70 T 340 60" stroke="#ff6b9d" stroke-width="2" fill="none"/>
+        <circle cx="10" cy="80" r="6" fill="#ff6b9d"/>
+        <circle cx="95" cy="50" r="5" fill="#ff6b9d"/>
+        <circle cx="180" cy="68" r="5" fill="#ff6b9d"/>
+        <circle cx="260" cy="55" r="5" fill="#ff6b9d"/>
+        <circle cx="340" cy="60" r="6" fill="#ff6b9d"/>
+        <text x="10" y="115" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#6b6b78">発端</text>
+        <text x="95" y="115" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#6b6b78">展開</text>
+        <text x="180" y="115" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#6b6b78">葛藤</text>
+        <text x="260" y="115" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#6b6b78">転換</text>
+        <text x="340" y="115" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#6b6b78">結末</text>
+        <text x="175" y="150" text-anchor="middle" font-family="Montserrat"  font-size="22" fill="#1a1a22">時間の流れ + ストーリー</text>
+        <text x="175" y="170" text-anchor="middle" font-family="Noto Sans JP" font-size="11" fill="#6b6b78">情報が感情に変わる</text>
+      </g>
+    </svg>
+  </div>
+
+  <p style="max-width: 62ch; margin-top: 3vh;">
+    では、<strong>物語を生む具体的な手段</strong>とは何か？<br>
+    その答えの一つが、次に扱う<em class="ac">インサート設計</em>。<br>
+    カットの組み合わせで小さな物語を作り、<strong>世界観そのものを操作する</strong>技術である。
+  </p>
+</section>
+
+<!-- === INSERT DESIGN === -->
+<section class="section dark" id="insert">
+  <div class="sec-header">
+    <span class="ch">Ch 14</span>
+    <span class="sec-title">Insert Design</span>
+  </div>
+
+  <div class="eyebrow">応用編：インサート設計</div>
+  <h2 style="color: var(--ink-inv);">インサートは、<br><em>世界観</em>を操作する。</h2>
+
+  <p class="lead muted" style="color: var(--ink-dim-inv); margin-bottom: 4vh;">
+    一般的にインサートは「情報の補足」と思われている。<br>それは<em class="ac">一番浅い使い方</em>にすぎない。
+  </p>
+
+  <!-- Ultimate form -->
+  <h3 style="color: var(--ink-inv); margin-top: 4vh;">インサートの究極形は<em>「再現ドラマ」</em></h3>
+
+  <p style="color: var(--ink-inv); max-width: 62ch;">
+    世界仰天ニュース、再現VTRを多用するドキュメンタリー番組。<br>
+    これらは「説明」ではなく<strong>追体験</strong>をさせる構造になっている。<br>
+    視聴者は理解しているのではなく——<em class="ac">その場にいる感覚で見ている</em>。
+  </p>
+
+  <p style="color: var(--ink-dim-inv); max-width: 62ch;">
+    とはいえ毎回キャスト・ロケ・演出を組むのは現実的ではない。<br>だから重要なのが、<strong>動画や画像・カットの組み合わせで小さな物語を作るインサート</strong>という考え方。
+  </p>
+
+  <!-- Tea example -->
+  <h3 style="color: var(--ink-inv); margin-top: 6vh;">「お茶を飲みました」を<em>体験</em>にする</h3>
+
+  <div class="compare">
+    <div class="compare-card bad" style="background: var(--bg-dark); border-color: var(--line-dark); border-left-color: var(--ink-dim-inv);">
+      <div class="mark" style="color: var(--ink-dim-inv);">✗ 情報の補足</div>
+      <div class="sentence" style="color: var(--ink-inv); font-size: clamp(18px, 1.8vw, 24px); min-height: 100px;">
+        お茶の写真を<br>1カットだけ挿入
+      </div>
+      <div class="verdict" style="color: var(--ink-dim-inv); border-color: var(--line-dark);">
+        情報は伝わる。<br><strong style="color: var(--ink-inv);">でも体験にならない。</strong>
+      </div>
+    </div>
+
+    <div class="compare-arrow">→</div>
+
+    <div class="compare-card good" style="background: var(--bg-dark); border-color: var(--line-dark);">
+      <div class="mark">✓ 追体験にする</div>
+      <div class="sentence" style="color: var(--ink-inv); font-size: clamp(16px, 1.5vw, 22px); min-height: 100px; line-height: 1.5;">
+        ① 急須を置く<br>
+        ② お湯を注ぐ<br>
+        ③ 湯気が立つ<br>
+        ④ お茶を口に運ぶ
+      </div>
+      <div class="verdict" style="color: var(--ink-dim-inv); border-color: var(--line-dark);">
+        3〜4カットに分けるだけで、<br><strong style="color: var(--ink-inv);">視聴者の頭の中で「体験」になる。</strong>
+      </div>
+    </div>
+  </div>
+
+  <p style="color: var(--ink-inv); max-width: 62ch;">
+    インサートは情報を見せるのではなく、<em class="ac">行為を追体験させるための装置</em>。
+  </p>
+
+  <!-- World-view operation -->
+  <h3 style="color: var(--ink-inv); margin-top: 6vh;">同じ行為でも、<em>世界観</em>が変わる</h3>
+
+  <div class="roles-grid">
+    <div class="role-card" style="background: var(--bg-dark); border-color: var(--line-dark); border-top-color: var(--accent);">
+      <div class="role-num">Scene A</div>
+      <div class="role-name" style="color: var(--ink-inv);">和室で、<br>おばあちゃんが<br>飲んでいる</div>
+      <p style="color: var(--ink-dim-inv); font-size: clamp(12px, 0.95vw, 14px); margin-top: 2vh;">→ 懐かしい日常、<br>家族の記憶</p>
+    </div>
+    <div class="role-card" style="background: var(--bg-dark); border-color: var(--line-dark); border-top-color: var(--accent);">
+      <div class="role-num">Scene B</div>
+      <div class="role-name" style="color: var(--ink-inv);">大理石のテーブルで、<br>1人静かに<br>飲んでいる</div>
+      <p style="color: var(--ink-dim-inv); font-size: clamp(12px, 0.95vw, 14px); margin-top: 2vh;">→ 孤独、洗練、<br>内省の時間</p>
+    </div>
+    <div class="role-card" style="background: var(--bg-dark); border-color: var(--line-dark); border-top-color: var(--accent);">
+      <div class="role-num">Scene C</div>
+      <div class="role-name" style="color: var(--ink-inv);">山の上で、<br>景色を見ながら<br>飲んでいる</div>
+      <p style="color: var(--ink-dim-inv); font-size: clamp(12px, 0.95vw, 14px); margin-top: 2vh;">→ 達成、解放、<br>自然との一体感</p>
+    </div>
+  </div>
+
+  <p style="color: var(--ink-inv); max-width: 62ch; margin-top: 3vh;">
+    どのインサートを入れるかで、視聴者が頭の中で描く物語は<strong>まったく変わる</strong>。<br>
+    インサートは情報の補足ではなく、<em class="ac">物語の方向性を決める装置</em>。
+  </p>
+
+  <!-- Expression insert -->
+  <h3 style="color: var(--ink-inv); margin-top: 6vh;">モノだけじゃない。<em>表情</em>も強力なインサート</h3>
+
+  <div class="theory-link">
+    <div class="theory-cell red" style="background: rgba(255, 107, 157, 0.1);">
+      <div class="tag" style="color: var(--accent);">モノ・風景のインサート</div>
+      <h5 style="color: var(--ink-inv);">世界の「場所」を決める</h5>
+      <p style="color: var(--ink-dim-inv);">急須、湯気、窓の外、机の上の本——視聴者に「どこにいるか」を伝える。</p>
+    </div>
+    <div class="theory-cell" style="background: rgba(255, 217, 61, 0.1); border-left-color: var(--yellow);">
+      <div class="tag" style="color: #f4c430;">表情・仕草のインサート</div>
+      <h5 style="color: var(--ink-inv);">世界の「温度」を決める</h5>
+      <p style="color: var(--ink-dim-inv);">一瞬視線を落とす / 言葉の前の沈黙 / 口元だけが少し緩む / ため息——視聴者に「今どんな感情の中にいるか」を伝える。</p>
+    </div>
+  </div>
+
+  <div class="pull" style="margin-top: 6vh; border-left-color: var(--accent); color: var(--ink-inv);">
+    インサートとは、映像を足すことではない。<br>
+    画を賑やかにすることでもない。<br>
+    <em class="ac">話の中に、もう一つの物語を作ること。</em>
+  </div>
+</section>
+
+<!-- === SEC 01: SUBJECT + PREDICATE === -->
+<section class="section" id="sec01">
+  <div class="sec-header">
+    <span class="ch">Ch 15</span>
+    <span class="sec-title">Minimum Unit of Story</span>
+  </div>
+
+  <div class="eyebrow">物語の最小単位</div>
+  <h2>物語は、<br><em>主語</em>と<em>述語</em>でできている。</h2>
+
+  <p class="lead muted" style="margin-bottom: 4vh;">
+    どんな物語にも「誰が（主語）」「どうした（述語）」がある。<br>これだけで話は成立する。<br>——しかし、成立するだけでは刺さらない。
+  </p>
+
+  <div class="compare">
+    <div class="compare-card bad">
+      <div class="mark">✗ 情報だけ（面白くない）</div>
+      <div class="sentence">
+        社長が、<br>泣いた。
+      </div>
+      <div class="verdict">
+        伝わる。<br>でも、<strong>刺さらない。</strong>
+      </div>
+    </div>
+
+    <div class="compare-arrow">+</div>
+
+    <div class="compare-card good">
+      <div class="mark">✓ 装飾あり（面白い）</div>
+      <div class="sentence">
+        <span><span class="highlight">3日間眠れなかった</span>社長が、<br><span class="highlight">声を上げて</span>泣いた。</span>
+      </div>
+      <div class="verdict">
+        感情が動く。<br><strong>記憶に残る。</strong>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin-top: 4vh; max-width: 62ch;">
+    「3日間眠れなかった」「声を上げて」という<em class="ac">装飾（形容詞・副詞）</em>が加わることで、感情が生まれる。これが物語を「物語」たらしめる最小の操作。
+  </p>
+
+  <!-- Brain science tie-in -->
+  <div class="why-brain">
+    <div class="title">なぜ装飾で脳が動くのか？</div>
+    <h4>装飾=ミラーニューロンのスイッチ</h4>
+    <p style="margin-bottom: 0;">
+      「社長が泣いた」は<em class="ac">前頭前野</em>で処理される事実情報。<br>
+      「3日間眠れなかった」という描写が入ると、視聴者の脳は<em class="ac">ミラーニューロン</em>を起動して「3日寝ないとはどういうことか」を自分の体で再現しようとする。<br>
+      <strong>装飾は情報の追加ではなく、視聴者の脳を起動するスイッチである。</strong>
+    </p>
+  </div>
+</section>
+
+<!-- === SEC 02: DEFINITION === -->
+<section class="section dark" id="sec02">
+  <div class="sec-header">
+    <span class="ch">Ch 16</span>
+    <span class="sec-title">Definition of Composition</span>
+  </div>
+
+  <div class="eyebrow">構成とは何か</div>
+  <h2 style="color: var(--ink-inv);"><em>骨格</em>と<em>装飾</em>の<br>配置を設計すること。</h2>
+
+  <div style="background: var(--bg-dark); padding: 6vh 4vw; margin: 5vh 0; border: 1px solid var(--line-dark);">
+    <svg viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 1000px; display: block; margin: 0 auto;">
+      <g transform="translate(40, 40)">
+        <rect x="0" y="0" width="220" height="280" fill="none" stroke="#a8a8b5" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="110" y="24" text-anchor="middle" font-family="Montserrat" font-size="10" letter-spacing="3" fill="#ff6b9d">SKELETON</text>
+        <g transform="translate(110, 100)" stroke="#ffffff" stroke-width="2" fill="none">
+          <circle cx="0" cy="0" r="18"/>
+          <line x1="0" y1="18" x2="0" y2="80"/>
+          <line x1="0" y1="35" x2="-30" y2="60"/>
+          <line x1="0" y1="35" x2="30" y2="60"/>
+          <line x1="0" y1="80" x2="-20" y2="130"/>
+          <line x1="0" y1="80" x2="20" y2="130"/>
+        </g>
+        <text x="110" y="260" text-anchor="middle" font-family="Montserrat"  font-size="22" fill="#ffffff">主語 + 述語</text>
+      </g>
+
+      <text x="300" y="200" text-anchor="middle" font-family="Montserrat" font-size="60" fill="#a8a8b5" font-weight="300">+</text>
+
+      <g transform="translate(340, 40)">
+        <rect x="0" y="0" width="220" height="280" fill="none" stroke="#a8a8b5" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="110" y="24" text-anchor="middle" font-family="Montserrat" font-size="10" letter-spacing="3" fill="#ff6b9d">DECORATION</text>
+        <g transform="translate(110, 140)">
+          <path d="M -50 -40 q 0 -15 15 -15 q 10 0 10 10 q 0 -10 10 -10 q 15 0 15 15 q 0 25 -25 45 q -25 -20 -25 -45 z" fill="none" stroke="#ff6b9d" stroke-width="2"/>
+          <path d="M 40 -30 l 4 12 l 13 1 l -10 8 l 4 12 l -11 -7 l -11 7 l 4 -12 l -10 -8 l 13 -1 z" fill="#ffd93d"/>
+          <g transform="translate(-50, 40)">
+            <line x1="0" y1="0" x2="0" y2="-25" stroke="#ffffff" stroke-width="2"/>
+            <line x1="0" y1="-25" x2="12" y2="-30" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="0" cy="0" r="5" fill="#ffffff"/>
+          </g>
+          <g transform="translate(50, 40)">
+            <line x1="0" y1="-20" x2="0" y2="5" stroke="#ff6b9d" stroke-width="3"/>
+            <circle cx="0" cy="15" r="3" fill="#ff6b9d"/>
+          </g>
+        </g>
+        <text x="110" y="260" text-anchor="middle" font-family="Montserrat"  font-size="22" fill="#ffffff">形容詞・インサート</text>
+      </g>
+
+      <text x="600" y="200" text-anchor="middle" font-family="Montserrat" font-size="60" fill="#ff6b9d" font-weight="300">=</text>
+
+      <g transform="translate(640, 40)">
+        <rect x="0" y="0" width="300" height="280" fill="rgba(255,107,157,0.08)" stroke="#ff6b9d" stroke-width="1.5"/>
+        <text x="150" y="24" text-anchor="middle" font-family="Montserrat" font-size="10" letter-spacing="3" fill="#ff6b9d">COMPOSITION</text>
+        <g transform="translate(150, 100)">
+          <circle cx="0" cy="0" r="18" fill="none" stroke="#ffffff" stroke-width="2"/>
+          <path d="M -22 30 L -30 90 L -25 130 L 25 130 L 30 90 L 22 30 z" fill="rgba(255,107,157,0.2)" stroke="#ff6b9d" stroke-width="2"/>
+          <line x1="-22" y1="35" x2="-35" y2="75" stroke="#ff6b9d" stroke-width="2"/>
+          <line x1="22" y1="35" x2="35" y2="75" stroke="#ff6b9d" stroke-width="2"/>
+          <path d="M 45 -10 q 0 -6 6 -6 q 4 0 4 4 q 0 -4 4 -4 q 6 0 6 6 q 0 10 -10 18 q -10 -8 -10 -18 z" fill="#ff6b9d"/>
+          <path d="M -50 -10 l 2 6 l 6 0.5 l -5 4 l 2 6 l -5 -3 l -5 3 l 2 -6 l -5 -4 l 6 -0.5 z" fill="#ffd93d"/>
+        </g>
+        <text x="150" y="260" text-anchor="middle" font-family="Montserrat"  font-size="24" fill="#ff6b9d">構成</text>
+        <text x="150" y="280" text-anchor="middle" font-family="Noto Sans JP" font-size="11" fill="#a8a8b5">何を、どこに置くかの設計</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="equation">
+    <div class="eq-cell">
+      <div class="role">骨格</div>
+      <div class="title" style="color: var(--ink-inv);">主語 + 述語</div>
+      <div class="desc">これがないと<br>物語にならない</div>
+    </div>
+    <div class="eq-op">+</div>
+    <div class="eq-cell">
+      <div class="role">肉付け</div>
+      <div class="title" style="color: var(--ink-inv);">装飾</div>
+      <div class="desc">感情・エンタメ<br>没入感</div>
+    </div>
+    <div class="eq-op">=</div>
+    <div class="eq-cell result">
+      <div class="role">設計</div>
+      <div class="title">構成</div>
+      <div class="desc">何をどこに置くか<br>を決めること</div>
+    </div>
+  </div>
+
+  <p style="color: var(--ink-inv); max-width: 62ch; margin-top: 2vh;">
+    編集作業は「素材を繋ぐ作業」ではない。素材の中から<em class="ac">骨格</em>を選び、どこに<em class="ac">装飾</em>を置くかを決める、<strong>設計の仕事</strong>である。
+  </p>
+</section>
+
+<!-- === SEC 03: TELOP ORDER === -->
+<section class="section" id="sec03">
+  <div class="sec-header">
+    <span class="ch">Ch 17</span>
+    <span class="sec-title">Correct Order of Telops</span>
+  </div>
+
+  <div class="eyebrow">実践</div>
+  <h2>テロップを入れる、<br><em>正しい順番</em>。</h2>
+
+  <p class="lead muted" style="margin-bottom: 4vh;">
+    テロップ作業の質は、<em class="ac">この順番を守っているかどうか</em>で大きく変わる。
+  </p>
+
+  <div class="warning">
+    <div class="title">よくある間違い</div>
+    <h4>この順番でやると、動画は死ぬ</h4>
+    <ul>
+      <li>字幕から先に入れている</li>
+      <li>「強そうな言葉」にとりあえず強調テロップを入れている</li>
+      <li>装飾だけ凝って、骨格が曖昧</li>
+      <li>全部のテロップを同じサイズ・同じ色で入れる</li>
+    </ul>
+  </div>
+
+  <!-- Pyramid -->
+  <div class="centered-fig" style="margin-top: 6vh;">
+    <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 700px;">
+      <polygon points="50,400 650,400 560,320 140,320" fill="#ff6b9d" opacity="0.95"/>
+      <text x="350" y="370" text-anchor="middle" font-family="Montserrat" font-size="26"  fill="#fff" font-weight="800">① 主語テロップ</text>
+
+      <polygon points="140,320 560,320 490,240 210,240" fill="#ffb0c9" opacity="0.95"/>
+      <text x="350" y="290" text-anchor="middle" font-family="Montserrat" font-size="22"  fill="#1a1a22" font-weight="700">② 述語テロップ</text>
+
+      <polygon points="210,240 490,240 420,160 280,160" fill="#ffd93d" opacity="0.95"/>
+      <text x="350" y="210" text-anchor="middle" font-family="Montserrat" font-size="19"  fill="#1a1a22" font-weight="700">③ 装飾 + インサート</text>
+
+      <polygon points="280,160 420,160 370,80 330,80" fill="#7de8c4" opacity="0.85"/>
+      <text x="350" y="130" text-anchor="middle" font-family="Montserrat" font-size="14"  fill="#1a1a22" font-weight="700">④ 字幕</text>
+
+      <text x="20" y="365" font-family="Montserrat" font-size="10" letter-spacing="2" fill="#ff6b9d">FOUNDATION</text>
+      <text x="20" y="285" font-family="Montserrat" font-size="10" letter-spacing="2" fill="#ff8fb3">CORE</text>
+      <text x="20" y="205" font-family="Montserrat" font-size="10" letter-spacing="2" fill="#f4c430">DECORATION</text>
+      <text x="20" y="125" font-family="Montserrat" font-size="10" letter-spacing="2" fill="#a8a8b5">OPTIONAL</text>
+
+      <defs>
+        <marker id="arrowUp" viewBox="0 0 10 10" refX="5" refY="0" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 10 L 5 0 L 10 10 z" fill="#1a1a22"/>
+        </marker>
+      </defs>
+      <path d="M 670 405 L 670 90" stroke="#1a1a22" stroke-width="1" marker-end="url(#arrowUp)" fill="none"/>
+      <text x="682" y="250" font-family="Montserrat" font-size="10" letter-spacing="3" fill="#1a1a22" transform="rotate(-90, 682, 250)" text-anchor="middle">ORDER OF WORK</text>
+
+      <text x="350" y="430" text-anchor="middle" font-family="Noto Sans JP" font-size="12" fill="#6b6b78" >下から積み上げる。上から始めると崩れる。</text>
+    </svg>
+  </div>
+
+  <div class="steps-container" style="margin-top: 6vh;">
+
+    <!-- STEP 1 -->
+    <div class="step-card">
+      <div class="step-num">
+        <span class="step-label">STEP</span>
+        <span class="step-n">01</span>
+      </div>
+      <div class="step-content">
+        <h3>主語テロップ<br><em>強調テロップ</em></h3>
+        <p class="role-text"><strong>「誰が・何が」</strong>の部分。一番目立つ強調テロップで表示する。</p>
+        <div class="role-label">Position</div>
+        <p class="role-text">動画の<em class="ac">骨</em>になる。ここが弱いと、何の話かわからなくなる。</p>
+        <div class="role-label">例</div>
+        <p class="role-text">「社長が」「この男が」「27歳の彼女が」「3代目の跡取りが」</p>
+      </div>
+      <div class="step-visual">
+        <svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 260px;">
+          <rect x="0" y="0" width="260" height="220" fill="#1a1a22" rx="4"/>
+          <defs>
+            <radialGradient id="spot1" cx="50%" cy="40%" r="50%">
+              <stop offset="0%" stop-color="#ff6b9d" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#ff6b9d" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="130" cy="90" rx="90" ry="80" fill="url(#spot1)"/>
+          <text x="130" y="100" text-anchor="middle" font-family="Noto Sans JP" font-size="34" font-weight="900" fill="#ffffff">社長が</text>
+          <text x="130" y="190" text-anchor="middle" font-family="Montserrat" font-size="9" letter-spacing="3" fill="#ff6b9d">SUBJECT — WHO?</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-card">
+      <div class="step-num">
+        <span class="step-label">STEP</span>
+        <span class="step-n">02</span>
+      </div>
+      <div class="step-content">
+        <h3>述語テロップ<br><em>2パターンで使い分け</em></h3>
+        <p class="role-text"><strong>「どうした」</strong>の部分。伝わりやすさに応じて2パターンから選ぶ。</p>
+        <div class="pattern-box">
+          <div class="pattern-cell">
+            <div class="letter">A</div>
+            <div class="condition">言葉だけで伝わる</div>
+            <div class="arrow">→ <strong>強調テロップ</strong></div>
+          </div>
+          <div class="pattern-cell">
+            <div class="letter">B</div>
+            <div class="condition">言葉だけでは難しい</div>
+            <div class="arrow">→ <strong>補足説明テロップ</strong><br>　（言い換え・解説）</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-visual">
+        <svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 260px;">
+          <rect x="0" y="0" width="260" height="220" fill="#1a1a22" rx="4"/>
+          <text x="130" y="90" text-anchor="middle" font-family="Noto Sans JP" font-size="32" font-weight="900" fill="#ffffff">泣いた</text>
+          <rect x="50" y="120" width="160" height="40" fill="rgba(255,217,61,0.15)" stroke="#ffd93d"/>
+          <text x="130" y="145" text-anchor="middle" font-family="Noto Sans JP" font-size="14" fill="#ffd93d">（声を上げて号泣した）</text>
+          <text x="130" y="190" text-anchor="middle" font-family="Montserrat" font-size="9" letter-spacing="3" fill="#ff6b9d">PREDICATE — DID WHAT?</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-card">
+      <div class="step-num">
+        <span class="step-label">STEP</span>
+        <span class="step-n">03</span>
+      </div>
+      <div class="step-content">
+        <h3>装飾テロップ<br>+ <em>インサート</em></h3>
+        <p class="role-text">主語・述語を<strong>盛り上げるための肉付け</strong>。</p>
+        <div class="role-label">考え方</div>
+        <p class="role-text" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(16px, 1.3vw, 19px); color: var(--accent);">「この場面を盛り上げるには、<br>何があればいいか？」</p>
+        <div class="role-label">素材</div>
+        <p class="role-text">感情を強化するインサート映像 / 効果テロップ / BGMチェンジ / 表情アップ / 過去映像 / 効果音</p>
+      </div>
+      <div class="step-visual">
+        <svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 280px;">
+          <circle cx="140" cy="120" r="44" fill="#ff6b9d"/>
+          <text x="140" y="117" text-anchor="middle" font-family="Noto Sans JP" font-size="11" fill="#fff">社長が</text>
+          <text x="140" y="132" text-anchor="middle" font-family="Noto Sans JP" font-size="11" fill="#fff">泣いた</text>
+          <g stroke="#ff6b9d" stroke-width="1" stroke-dasharray="3,3" fill="none">
+            <line x1="140" y1="76" x2="140" y2="30"/>
+            <line x1="184" y1="120" x2="235" y2="120"/>
+            <line x1="140" y1="164" x2="140" y2="210"/>
+            <line x1="96" y1="120" x2="45" y2="120"/>
+            <line x1="172" y1="88" x2="215" y2="55"/>
+            <line x1="108" y1="88" x2="65" y2="55"/>
+            <line x1="172" y1="152" x2="215" y2="185"/>
+            <line x1="108" y1="152" x2="65" y2="185"/>
+          </g>
+          <g font-family="Noto Sans JP" font-size="10" fill="#1a1a22" text-anchor="middle">
+            <rect x="110" y="12" width="60" height="18" fill="#ffffff" stroke="#ff6b9d" stroke-width="0.5"/>
+            <text x="140" y="24">インサート</text>
+            <rect x="215" y="111" width="50" height="18" fill="#ffffff" stroke="#ff6b9d" stroke-width="0.5"/>
+            <text x="240" y="123">効果音</text>
+            <rect x="115" y="210" width="50" height="18" fill="#ffffff" stroke="#ff6b9d" stroke-width="0.5"/>
+            <text x="140" y="222">BGM</text>
+            <rect x="15" y="111" width="50" height="18" fill="#ffffff" stroke="#ff6b9d" stroke-width="0.5"/>
+            <text x="40" y="123">表情アップ</text>
+            <rect x="190" y="45" width="50" height="18" fill="#ffffff" stroke="#ff6b9d" stroke-width="0.5"/>
+            <text x="215" y="57">過去映像</text>
+            <rect x="40" y="45" width="50" height="18" fill="#ffffff" stroke="#ff6b9d" stroke-width="0.5"/>
+            <text x="65" y="57">回想シーン</text>
+            <rect x="190" y="175" width="50" height="18" fill="#ffffff" stroke="#ff6b9d" stroke-width="0.5"/>
+            <text x="215" y="187">ナレーション</text>
+            <rect x="40" y="175" width="50" height="18" fill="#ffffff" stroke="#ff6b9d" stroke-width="0.5"/>
+            <text x="65" y="187">効果テロップ</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-card">
+      <div class="step-num">
+        <span class="step-label">STEP</span>
+        <span class="step-n">04</span>
+      </div>
+      <div class="step-content">
+        <h3>字幕テロップ<br><em>最後にやる</em></h3>
+        <p class="role-text">字幕はあくまで<strong>「おまけ」</strong>。</p>
+        <div class="role-label">前提条件</div>
+        <p class="role-text" style="font-family: 'Montserrat', sans-serif;  font-size: clamp(16px, 1.3vw, 19px); color: var(--accent);">「音声がなくても・字幕がなくても伝わる」状態を作ってから入れる。</p>
+        <div class="role-label">原則</div>
+        <p class="role-text">STEP 1〜3 がなければ、字幕だけ入れても意味がない。<strong>字幕は補足であり、軸ではない。</strong></p>
+      </div>
+      <div class="step-visual">
+        <svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 260px;">
+          <rect x="0" y="0" width="260" height="220" fill="#1a1a22" rx="4"/>
+          <circle cx="100" cy="90" r="30" fill="#2a2a2a"/>
+          <rect x="150" y="60" width="70" height="70" fill="#2a2a2a"/>
+          <rect x="20" y="165" width="220" height="30" fill="rgba(240,235,227,0.9)"/>
+          <text x="130" y="185" text-anchor="middle" font-family="Noto Sans JP" font-size="13" fill="#1a1a22">その日、全員が泣いていた。</text>
+          <text x="130" y="30" text-anchor="middle" font-family="Montserrat" font-size="9" letter-spacing="3" fill="#a8a8b5">SUBTITLE — OPTIONAL</text>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- === FINAL === -->
+<section class="final">
+  <div class="eyebrow" style="justify-content: center; color: var(--accent);">Conclusion</div>
+  <h2>
+    面白さは、<br>
+    <em>脳の順番 × 物語の型</em>。
+  </h2>
+  <p style="color: var(--ink-dim-inv); max-width: 44ch; margin: 4vh auto 0; font-size: clamp(15px, 1.2vw, 18px);">
+    脳が処理できる順で刺激を渡す。<br>視聴者に合った物語の型を選ぶ。<br>この二つを守るだけで、動画は<em class="ac">「伝わる」</em>から<em class="ac">「刺さる」</em>に変わる。
+  </p>
+  <div class="endmark">— END —</div>
+</section>
+
+<footer>
+  CREAT A.K — 脳科学の観点から見る面白い動画とは？
+</footer>
+
+</body>
+</html>
